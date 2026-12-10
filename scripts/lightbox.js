@@ -137,9 +137,9 @@ const PROJECTS = {
     ],
   },  
 
-  simulation_Scenarios: {
-    titleEn: "Simulator scenarios",
-    titleEs: "Escenarios de simulación",
+  simulation_driving_Scenarios: {
+    titleEn: "Driving Simulator scenarios",
+    titleEs: "Escenarios de simulador de Conducción",
     subtitle: "",
     images: [
       { src: "images/dcal_scenarios_1.webp", cap: "Wire of Av.Francia area, Valencia · Car driving practice simulator" },
@@ -150,6 +150,32 @@ const PROJECTS = {
 
     ],
   },  
+
+
+  simulation_mining_Scenarios: {
+    titleEn: "Mining Simulator scenarios",
+    titleEs: "Escenarios de simulador de Minería",
+    subtitle: "",
+    images: [
+      { src: "images/dcal_scenarios_cantera_pf_01.webp", cap: "Mine quarry" },
+      { src: "images/dcal_scenarios_nieve000.webp", cap: "Mine quarry snowed" },
+      { src: "images/dcal_scenarios_nieve001.webp", cap: "Mine quarry snowed" },
+      { src: "images/dcal_scenarios_nieve004.webp", cap: "Mine quarry snowed" },
+
+    ],
+  }, 
+  
+  simulation_harbour_Scenarios: {
+    titleEn: "Harbour Simulator scenarios",
+    titleEs: "Escenarios de simulador Portuario",
+    subtitle: "",
+    images: [
+      { src: "images/dcal_scenarios_graneles01.webp", cap: "Grapling dock in Valencia's Port" },
+      { src: "images/dcal_scenarios_graneles02.webp", cap: "Grapling dock in Valencia's Port" },
+
+    ],
+  }, 
+
     archviz_TwnSqr: {
     titleEn: "Town Square Renovation",
     titleEs: "Renovación Plaza del pueblo",
