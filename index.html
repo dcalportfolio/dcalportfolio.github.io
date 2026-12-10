@@ -18,11 +18,11 @@
     <nav>
       <a href="#" class="nav-logo">
         <img src="images/DC_icon_white_III.webp" alt="" class="logo-icon" />
-        Daniel Cal
+        <span class="nav-name">Daniel Cal</span>
       </a>
       <div class="nav-right">
         <ul class="nav-links">
-          <li><a href="#portfolio" id="nav-portfolio">Portfolio</a></li>
+          <li><a href="#portfolio" id="nav-portfolio"><span class="nav-long">Portfolio</span><span class="nav-short">Works</span></a></li>
           <li><a href="#about" id="nav-about">About</a></li>
           <li><a href="#process" id="nav-process">Process</a></li>
           <li><a href="#contact" id="nav-contact">Contact</a></li>
@@ -40,21 +40,18 @@
       <div class="hero-content">
         <h1 class="hero-title hero-title" id="hero-title">
           Daniel Cal <span id="hero-title-span"><br />
-          Archviz &amp; <span style="white-space: nowrap">Real-Time</span> 3D Artist</span>
+          Archviz + <span style="white-space: nowrap">Real-Time</span> 3D Artist</span>
         </h1>
         <div class="hero-stats">
           <div>
-            <div class="stat-num">19</div>
+            <div class="stat-num">20</div>
             <div class="section-label" id="stat1">Years of experience</div>
           </div>
           <div>
             <div class="stat-num">+200</div>
             <div class="section-label" id="stat2">Completed projects</div>
           </div>
-          <div>
-            <div class="stat-num">3</div>
-            <div class="section-label" id="stat3">Main sectors</div>
-          </div>
+          
         </div>
         <a href="#portfolio" class="hero-cta" id="hero-cta"
           >View portfolio &rarr;</a
@@ -67,8 +64,6 @@
         <span class="section-label" id="portfolio-label">Work</span>
         <div class="section-rule"></div>
       </div>
-      <h2 class="section-title reveal" data-i18n="portfolio-title">Selected projects</h2>
-            <p class="pr-intro reveal" data-i18n="portfolio-intro">Each project started with a question: what does the viewer need to see, decide or practise? These are the answers.</p>
       <div class="project-list">
         <article class="pr-row reveal">
           <button type="button" class="pr-media" onclick="openLightbox('archviz_Overpass')" aria-label="A cycle and pedestrian overpass, seen before it exists">
@@ -116,51 +111,6 @@
           </div>
         </article>
         <article class="pr-row reveal">
-          <button type="button" class="pr-media" onclick="openLightbox('archviz_TwnSqr')" aria-label="Two design options for a town square, compared with today&#8217;s">
-            <img src="images/dcal_otos-actuacion-01.webp" alt="" loading="lazy" style="object-position: center bottom" />
-            <span class="pr-count" data-i18n="pr4-n">2 comparisons</span>
-          </button>
-          <div class="pr-body">
-            <div class="pr-kicker" data-i18n="pr4-k">Archviz · Before / After · Otos</div>
-            <h3 class="pr-headline" data-i18n="pr4-h">Two design options for a town square, compared with today&#8217;s</h3>
-            <p class="pr-text" data-i18n="pr4-t">Both proposals for the square in Otos are shown from the same viewpoint as the existing square, so the difference between the options is immediate.</p>
-            <p class="pr-tags" data-i18n="pr4-g">Blender Cycles · Before/After sliders</p>
-            <div class="pr-links">
-            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_TwnSqr')" data-i18n="pr-view">View gallery →</button>
-            </div>
-          </div>
-        </article>
-        <article class="pr-row reveal">
-          <button type="button" class="pr-media" onclick="openLightbox('archviz_MainRd')" aria-label="A main road renovation, shown before and after">
-            <img src="images/dcal_VdA-after.webp" alt="" loading="lazy" style="object-position: center bottom" />
-            <span class="pr-count" data-i18n="pr5-n">Before / After</span>
-          </button>
-          <div class="pr-body">
-            <div class="pr-kicker" data-i18n="pr5-k">Archviz · Before / After · Villar del Arzobispo</div>
-            <h3 class="pr-headline" data-i18n="pr5-h">A main road renovation, shown before and after</h3>
-            <p class="pr-text" data-i18n="pr5-t">Previsualisation of the main road renovation in Villar del Arzobispo, presented as an interactive comparison between the current road and the proposal.</p>
-            <p class="pr-tags" data-i18n="pr5-g">Blender Cycles · Before/After slider</p>
-            <div class="pr-links">
-            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_MainRd')" data-i18n="pr-view">View gallery →</button>
-            </div>
-          </div>
-        </article>
-        <article class="pr-row reveal">
-          <button type="button" class="pr-media" onclick="openLightbox('archviz_RingRoad')" aria-label="Previsualising the second phase of Elche&#8217;s southern ring road">
-            <img src="images/dcal_elche_hospital__08.webp" alt="" loading="lazy" style="object-position: 65% center" />
-            <span class="pr-count" data-i18n="pr6-n">3 images</span>
-          </button>
-          <div class="pr-body">
-            <div class="pr-kicker" data-i18n="pr6-k">Archviz · Generalitat Valenciana · Elche City Council</div>
-            <h3 class="pr-headline" data-i18n="pr6-h">Previsualising the second phase of Elche&#8217;s southern ring road</h3>
-            <p class="pr-text" data-i18n="pr6-t">Aerial and road-level views of the new ring road across the hospital area, the golf area and a roundabout approach.</p>
-            <p class="pr-tags" data-i18n="pr6-g">Blender Cycles · Aerial and road-level views</p>
-            <div class="pr-links">
-            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_RingRoad')" data-i18n="pr-view">View gallery →</button>
-            </div>
-          </div>
-        </article>
-        <article class="pr-row reveal">
           <button type="button" class="pr-media" onclick="openLightbox('motorsport_FE')" aria-label="Race cars lean enough for real-time driver training">
             <img src="images/dcal_Formula_E_gen2_Audi-logos_top_side.webp" alt="" loading="lazy" style="object-position: center center" />
             <span class="pr-count" data-i18n="pr7-n">9 galleries</span>
@@ -171,15 +121,15 @@
             <p class="pr-text" data-i18n="pr7-t">Vehicle models for a motorsport simulator that racing brands used to train drivers. Each car keeps a tight polygon budget, around 30–47k triangles including cockpit, wheels and steering wheel, across Formula E, IndyCar, NASCAR, Super Formula, Super GT500, Formula 2, STC 2000 and Stock Car Brasil.</p>
             <p class="pr-tags" data-i18n="pr7-g">Blender · Real-time vehicle assets</p>
             <div class="pr-links">
-            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_FE')">Formula E Gen2</button>
-            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_GTR')">Nismo GT-R GT500 2018</button>
-            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_indycar')">IndyCar 2019</button>
-            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_SuperGT')">Super GT500 2016</button>
-            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_F2')" data-i18n="pr7-l5">Formula 2</button>
-            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_SF')">Super Formula 2019</button>
-            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_STC')">STC 2000 2019</button>
-            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_NSC')">NASCAR 2019</button>
-            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_StockCar')">StockCar Brasil 2018</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_FE')">Formula E 🏁</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_GTR')">Nismo GT500 🇯🇵</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_indycar')">IndyCar 🇺🇸</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_SuperGT')">Lexus GT500 🇯🇵</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_F2')" data-i18n="pr7-l5">Formula 2 🏁</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_SF')">SuperFormula 🇯🇵</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_STC')">STC2000 🇦🇷</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_NSC')">NASCAR 🇺🇸</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_StockCar')">StockCar 🇧🇷</button>
             </div>
           </div>
         </article>
@@ -216,7 +166,53 @@
             </div>
           </div>
         </article>
-        <article class="pr-row reveal">
+        <!-- Hidden for now: remove the "hidden" attribute to show a project again -->
+        <article class="pr-row reveal" hidden>
+          <button type="button" class="pr-media" onclick="openLightbox('archviz_TwnSqr')" aria-label="Two design options for a town square, compared with today&#8217;s">
+            <img src="images/dcal_otos-actuacion-01.webp" alt="" loading="lazy" style="object-position: center bottom" />
+            <span class="pr-count" data-i18n="pr4-n">2 comparisons</span>
+          </button>
+          <div class="pr-body">
+            <div class="pr-kicker" data-i18n="pr4-k">Archviz · Before / After · Otos</div>
+            <h3 class="pr-headline" data-i18n="pr4-h">Two design options for a town square, compared with today&#8217;s</h3>
+            <p class="pr-text" data-i18n="pr4-t">Both proposals for the square in Otos are shown from the same viewpoint as the existing square, so the difference between the options is immediate.</p>
+            <p class="pr-tags" data-i18n="pr4-g">Blender Cycles · Before/After sliders</p>
+            <div class="pr-links">
+            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_TwnSqr')" data-i18n="pr-view">View gallery →</button>
+            </div>
+          </div>
+        </article>
+        <article class="pr-row reveal" hidden>
+          <button type="button" class="pr-media" onclick="openLightbox('archviz_MainRd')" aria-label="A main road renovation, shown before and after">
+            <img src="images/dcal_VdA-after.webp" alt="" loading="lazy" style="object-position: center bottom" />
+            <span class="pr-count" data-i18n="pr5-n">Before / After</span>
+          </button>
+          <div class="pr-body">
+            <div class="pr-kicker" data-i18n="pr5-k">Archviz · Before / After · Villar del Arzobispo</div>
+            <h3 class="pr-headline" data-i18n="pr5-h">A main road renovation, shown before and after</h3>
+            <p class="pr-text" data-i18n="pr5-t">Previsualisation of the main road renovation in Villar del Arzobispo, presented as an interactive comparison between the current road and the proposal.</p>
+            <p class="pr-tags" data-i18n="pr5-g">Blender Cycles · Before/After slider</p>
+            <div class="pr-links">
+            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_MainRd')" data-i18n="pr-view">View gallery →</button>
+            </div>
+          </div>
+        </article>
+        <article class="pr-row reveal" hidden>
+          <button type="button" class="pr-media" onclick="openLightbox('archviz_RingRoad')" aria-label="Previsualising the second phase of Elche&#8217;s southern ring road">
+            <img src="images/dcal_elche_hospital__08.webp" alt="" loading="lazy" style="object-position: 65% center" />
+            <span class="pr-count" data-i18n="pr6-n">3 images</span>
+          </button>
+          <div class="pr-body">
+            <div class="pr-kicker" data-i18n="pr6-k">Archviz · Generalitat Valenciana · Elche City Council</div>
+            <h3 class="pr-headline" data-i18n="pr6-h">Previsualising the second phase of Elche&#8217;s southern ring road</h3>
+            <p class="pr-text" data-i18n="pr6-t">Aerial and road-level views of the new ring road across the hospital area, the golf area and a roundabout approach.</p>
+            <p class="pr-tags" data-i18n="pr6-g">Blender Cycles · Aerial and road-level views</p>
+            <div class="pr-links">
+            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_RingRoad')" data-i18n="pr-view">View gallery →</button>
+            </div>
+          </div>
+        </article>
+        <article class="pr-row reveal" hidden>
           <button type="button" class="pr-media" onclick="openLightbox('simulation_Car')" aria-label="Road cars built to run smoothly in a driving simulator">
             <img src="images/bmw_x5_front_back.webp" alt="" loading="lazy" style="object-position: center bottom" />
             <span class="pr-count" data-i18n="pr10-n">7 images</span>
@@ -231,7 +227,7 @@
             </div>
           </div>
         </article>
-        <article class="pr-row reveal">
+        <article class="pr-row reveal" hidden>
           <button type="button" class="pr-media" onclick="openLightbox('other_Gunnimals')" aria-label="Range beyond archviz and simulation">
             <img src="images/dcal_gunnimals_03.webp" alt="" loading="lazy" style="object-position: center center" />
             <span class="pr-count" data-i18n="pr11-n">3 galleries</span>

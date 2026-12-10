@@ -1,11 +1,9 @@
 const T = {
   en: {
-    'nav-portfolio': 'Portfolio', 'nav-about': 'About', 'nav-process': 'Process', 'nav-contact': 'Contact',
+    'nav-portfolio': '<span class="nav-long">Portfolio</span><span class="nav-short">Works</span>', 'nav-about': 'About', 'nav-process': 'Process', 'nav-contact': 'Contact',
     'hero-desc': '19 years turning ideas into visual reality. Specialised in archviz and vehicle simulation.',
     'hero-cta': 'View portfolio \u2192', 'stat1': 'Years of experience', 'stat2': 'Completed projects', 'stat3': 'Main sectors',
     'portfolio-label': 'Work',
-    "portfolio-title": "Selected projects",
-    "portfolio-intro": "Each project started with a question: what does the viewer need to see, decide or practise? These are the answers.",
     "pr-view": "View gallery →",
     "pr1-k": "Archviz · Diputación de Valencia",
     "pr1-h": "A cycle and pedestrian overpass, seen before it exists",
@@ -95,12 +93,10 @@ const T = {
     'lb-splat-note': 'Gaussian splat \u00b7 loads the viewer from superspl.at'
   },
   es: {
-    'nav-portfolio': 'Portfolio', 'nav-about': 'Sobre m\u00ed', 'nav-process': 'Proceso', 'nav-contact': 'Contacto',
+    'nav-portfolio': '<span class="nav-long">Portfolio</span><span class="nav-short">Trabajos</span>', 'nav-about': 'Sobre m\u00ed', 'nav-process': 'Proceso', 'nav-contact': 'Contacto',
     'hero-desc': '19 a\u00f1os convirtiendo ideas en realidad visual. Especializado en archviz y simulaci\u00f3n.',
     'hero-cta': 'Ver portfolio \u2192', 'stat1': 'A\u00f1os de experiencia', 'stat2': 'Proyectos completados', 'stat3': 'Sectores principales',
     'portfolio-label': 'Trabajos',
-    "portfolio-title": "Proyectos seleccionados",
-    "portfolio-intro": "Cada proyecto empezó con una pregunta: ¿qué necesita ver, decidir o practicar quien lo usa? Estas son las respuestas.",
     "pr-view": "Ver galería →",
     "pr1-k": "Archviz · Diputación de Valencia",
     "pr1-h": "Una pasarela ciclopeatonal que se ve antes de existir",

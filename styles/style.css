@@ -115,6 +115,10 @@ nav {
   list-style: none
 }
 
+.nav-short {
+  display: none
+}
+
 .nav-links a {
   color: rgba(255, 255, 255, 0.6);
   text-decoration: none;
@@ -149,11 +153,11 @@ nav {
 
 .hero {
   --hero-fade: 14%; /* width of the side fade on each edge of the image band */
-  min-height: clamp(380px, 52vh, 500px);
+  min-height: clamp(320px, 42vh, 420px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 7rem 3rem 3rem;
+  padding: 6rem 3rem 2.2rem;
   position: relative;
   overflow: hidden
 }
@@ -239,7 +243,7 @@ nav {
   flex-direction: row;
   gap: 3rem;
   text-align: left;
-  margin: 1rem 0 1.6rem;
+  margin: .8rem 0 1.2rem;
   opacity: 0;
   animation: fadeIn 1s .9s forwards
 }
@@ -258,14 +262,14 @@ nav {
 }
 
 section {
-  padding: 6rem 3rem
+  padding: 3.5rem 3rem
 }
 
 .section-header {
   display: flex;
   align-items: baseline;
   gap: 1.5rem;
-  margin-bottom: 2.5rem
+  margin-bottom: 1.5rem
 }
 
 .section-label {
@@ -292,12 +296,12 @@ section {
   background: var(--bg)
 }
 
-.pr-intro {
-  font-size: var(--fs-base);
-  color: var(--ink-mid);
-  line-height: 1.9;
-  max-width: 600px;
-  margin-bottom: 3rem
+#portfolio {
+  padding: 2.2rem 0 1.5rem
+}
+
+#portfolio .section-header {
+  padding: 0 3rem
 }
 
 .project-list {
@@ -306,11 +310,20 @@ section {
 
 .pr-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 3.5rem;
+  grid-template-columns: clamp(220px, 20vw, 290px) minmax(0, 1fr);
+  gap: 1.8rem;
   align-items: center;
-  padding: 3rem 0;
+  padding: .8rem 0;
   border-bottom: 1px solid var(--border)
+}
+
+.pr-row[hidden] {
+  display: none
+}
+
+.pr-body {
+  padding-right: 3rem;
+  max-width: 900px
 }
 
 .pr-media {
@@ -339,9 +352,9 @@ section {
 
 .pr-count {
   position: absolute;
-  left: .8rem;
-  bottom: .8rem;
-  padding: .3rem .7rem;
+  left: .5rem;
+  bottom: .5rem;
+  padding: .2rem .5rem;
   background: rgba(26, 26, 26, .8);
   color: #fff
 }
@@ -352,37 +365,37 @@ section {
 
 .pr-headline {
   font-family: var(--fd);
-  font-size: var(--fs-display-md);
+  font-size: var(--fs-display-sm);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.1;
   letter-spacing: .04em;
   color: var(--ink);
-  margin: .6rem 0 1rem
+  margin: .25rem 0 .45rem
 }
 
 .pr-text {
-  font-size: var(--fs-base);
+  font-size: var(--fs-sm);
   color: var(--ink-mid);
-  line-height: 1.8;
-  max-width: 54ch
+  line-height: 1.6;
+  max-width: 78ch
 }
 
 .pr-tags {
   font-size: var(--fs-xs);
   color: var(--ink-mid);
   letter-spacing: .03em;
-  margin-top: 1rem
+  margin-top: .45rem
 }
 
 .pr-links {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem;
-  margin-top: 1.4rem
+  gap: .4rem;
+  margin-top: .7rem
 }
 
 .pr-btn {
-  padding: .6rem 1.2rem;
+  padding: .35rem .8rem;
   font-family: var(--fb);
   border: 1px solid rgba(0, 0, 0, .25);
   background: transparent;
@@ -415,7 +428,7 @@ section {
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 5rem;
+  gap: 3rem;
   align-items: center
 }
 
@@ -508,7 +521,7 @@ section {
 .about-card {
   background: var(--bg);
   border: 1px solid var(--border);
-  padding: 2.5rem
+  padding: 1.8rem
 }
 
 .about-card-education {
@@ -521,14 +534,14 @@ section {
 
 .about-card-title {
   color: var(--ink-mid);
-  margin-bottom: 2rem
+  margin-bottom: 1.2rem
 }
 
 .timeline-item {
   display: flex;
   gap: 1.2rem;
-  margin-bottom: 1.8rem;
-  padding-bottom: 1.8rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 1.1rem;
   border-bottom: 1px solid var(--border)
 }
 
@@ -591,7 +604,7 @@ section {
 }
 
 .process-step {
-  padding: 2rem 1.5rem;
+  padding: 1.4rem 1.3rem;
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   transition: background .2s
@@ -638,8 +651,8 @@ section {
 .contact-intro {
   font-size: var(--fs-base);
   color: rgba(255, 255, 255, .5);
-  line-height: 1.9;
-  margin-bottom: 2.5rem;
+  line-height: 1.8;
+  margin-bottom: 1.6rem;
   max-width: 540px
 }
 
@@ -762,23 +775,91 @@ footer {
   }
 
   section {
-    padding: 4rem 1.5rem
+    padding: 2.5rem 1.5rem
+  }
+
+  #portfolio {
+    padding: 1.6rem 0 1rem
+  }
+
+  #portfolio .section-header {
+    padding: 0 1.5rem
   }
 
   .hero {
     --hero-fade: 8%;
-    padding: 6rem 1.5rem 2.5rem
+    padding: 5.5rem 1.5rem 2rem
   }
 
   .hero-stats {
-    gap: 1.8rem;
-    flex-wrap: wrap
+    gap: 1.1rem;
+    flex-wrap: nowrap
+  }
+
+  .stat-num {
+    font-size: 1.7rem
   }
 
   .pr-row {
     grid-template-columns: 1fr;
-    gap: 1.4rem;
-    padding: 2rem 0
+    gap: .7rem;
+    padding: 0 0 1.1rem
+  }
+
+  .pr-body {
+    padding: 0 1.5rem
+  }
+
+  .pr-media {
+    aspect-ratio: 5 / 2
+  }
+
+  .pr-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden
+  }
+
+  .pr-headline {
+    font-size: 1.35rem
+  }
+
+  .pr-tags {
+    display: none
+  }
+
+  /* mobile top bar: icon + Works / About / Contact + flag-only language button */
+  .nav-name,
+  #lang-label,
+  .nav-links li:nth-child(3) {
+    display: none
+  }
+
+  .nav-right {
+    gap: 1rem
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.1rem
+  }
+
+  .nav-links a {
+    letter-spacing: .1em
+  }
+
+  .lang-btn {
+    padding: 5px 8px
+  }
+
+  .nav-long {
+    display: none
+  }
+
+  .nav-short {
+    display: inline
   }
 
   .about-grid {
@@ -800,18 +881,35 @@ footer {
     grid-template-columns: 1fr
   }
 
-  .nav-links {
-    display: none
-  }
 }
 
 /* HERO CAROUSEL */
 .hero-carousel {
   position: absolute;
   inset: 0;
-  z-index: 0;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--hero-fade), #000 calc(100% - var(--hero-fade)), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 var(--hero-fade), #000 calc(100% - var(--hero-fade)), transparent 100%)
+  z-index: 0
+}
+
+/* side fades: the page background washes over the left/right edges of the image band */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--hero-fade);
+  z-index: 1;
+  pointer-events: none
+}
+
+.hero::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(206, 206, 206, 1), rgba(206, 206, 206, 0))
+}
+
+.hero::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(206, 206, 206, 1), rgba(206, 206, 206, 0))
 }
 
 .hero-carousel-img {
