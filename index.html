@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/webp" href="images/DC_icon_white_III.webp" />
     <link rel="apple-touch-icon" href="images/DC_icon_white_III.webp" />
-    <title>Daniel Cal — 3D Generalist</title>
+    <title>Daniel Cal — Archviz &amp; Real-Time 3D Artist</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap"
@@ -40,7 +40,7 @@
       <div class="hero-content">
         <h1 class="hero-title hero-title" id="hero-title">
           Daniel Cal <span id="hero-title-span"><br />
-          3D Artist</span>
+          Archviz &amp; <span style="white-space: nowrap">Real-Time</span> 3D Artist</span>
         </h1>
         <div class="hero-stats">
           <div>
@@ -67,692 +67,187 @@
         <span class="section-label" id="portfolio-label">Work</span>
         <div class="section-rule"></div>
       </div>
-      <div class="filter-bar filter-bar-prominent reveal">
-        <button
-          class="filter-btn"
-          onclick="filterProjects('archviz', this)"
-          id="f-archviz"
-        >
-          Archviz
-        </button>
-        <button
-          class="filter-btn"
-          onclick="filterProjects('simulation', this)"
-          id="f-simulation"
-        >
-          Simulation
-        </button>
-        <button
-          class="filter-btn"
-          onclick="filterProjects('motorsport', this)"
-          id="f-motorsport"
-        >
-          Motorsport
-        </button>
-        <button
-          class="filter-btn"
-          onclick="filterProjects('other', this)"
-          id="f-other"
-        >
-          Other
-        </button>
-      </div>
-      <div class="portfolio-scroll" id="portfolio-scroll">
-      <div class="portfolio-grid" id="portfolio-grid">
-        <div
-          class="portfolio-item featured hero-item"
-          data-featured="true"
-          data-cat="archviz"
-          data-title-en="Overpass Renders"
-          data-title-es="Visualización Pasarela"
-          onclick="openLightbox('archviz_Overpass')"
-        >
-          <img
-            src="images/dcal_rotonda_aerial.webp"
-            alt="Overpass Renders"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center center;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Overpass Renders</div>
-            <div class="project-cat">
-              Archviz · Blender · Blender Cycles &nbsp;&middot;&nbsp;
-              <span class="img-count">6 images</span>
-            </div>
-            <div class="project-sub">
-              Overpass for cyclists and pedestrians linking Sueca and Fortaleny
-              (Valencia, Spain).
+      <h2 class="section-title reveal" data-i18n="portfolio-title">Selected projects</h2>
+            <p class="pr-intro reveal" data-i18n="portfolio-intro">Each project started with a question: what does the viewer need to see, decide or practise? These are the answers.</p>
+      <div class="project-list">
+        <article class="pr-row reveal">
+          <button type="button" class="pr-media" onclick="openLightbox('archviz_Overpass')" aria-label="A cycle and pedestrian overpass, seen before it exists">
+            <img src="images/dcal_rotonda_aerial.webp" alt="" loading="lazy" style="object-position: center center" />
+            <span class="pr-count" data-i18n="pr1-n">6 images + video</span>
+          </button>
+          <div class="pr-body">
+            <div class="pr-kicker" data-i18n="pr1-k">Archviz · Diputación de Valencia</div>
+            <h3 class="pr-headline" data-i18n="pr1-h">A cycle and pedestrian overpass, seen before it exists</h3>
+            <p class="pr-text" data-i18n="pr1-t">Linking Sueca and Fortaleny. Good photo viewpoints were hard to find, so I combined the plans with terrain elevation data to place the 3D model in a faithful setting, then delivered day and night aerials, highway views, a bridge walkthrough and a video.</p>
+            <p class="pr-tags" data-i18n="pr1-g">Blender Cycles · Terrain elevation data · Video</p>
+            <div class="pr-links">
+            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_Overpass')" data-i18n="pr-view">View gallery →</button>
             </div>
           </div>
-        </div>
-        <div
-          class="portfolio-item featured hero-item"
-          data-featured="true"
-          data-cat="motorsport"
-          data-title-en="Formula E Gen2"
-          data-title-es="Formula E Gen2"
-          onclick="openLightbox('motorsport_FE')"
-        >
-          <img
-            src="images/dcal_Formula_E_gen2_Audi-logos_top_side.webp"
-            alt="Formula E Gen2"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center center;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Heavy Machinery - Mining</div>
-            <div class="project-cat">
-              Simulation · Blender · 2011-2016 &nbsp;&middot;&nbsp;
-              <span class="img-count">6 images</span>
-            </div>
-            <div class="project-sub">Formula E model launched in 2019.</div>
-          </div>
-        </div>
-
-        <div
-          class="portfolio-item featured hero-item"
-          data-featured="true"
-          data-cat="motorsport"
-          data-title-en="Nismo GTR GT500 2018"
-          data-title-es="Nismo GTR GT500 2018"
-          onclick="openLightbox('motorsport_GTR')"
-        >
-          <img
-            src="images/dcal_nismo_04.webp"
-            alt="Nismo GTR GT500 2018"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center bottom;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Nismo GTR GT500 2018</div>
-            <div class="project-cat">
-              Motorsport · Blender · Blender Cycles &nbsp;&middot;&nbsp;
-              <span class="img-count">10 images</span>
-            </div>
-            <div class="project-sub">
-              Nismo GT-R GT500. 47k triangles including cockpit, wheels and
-              steering wheel.
+        </article>
+        <article class="pr-row reveal">
+          <button type="button" class="pr-media" onclick="openLightbox('archviz_MainStr')" aria-label="A street redesign you can judge before it is built">
+            <img src="images/dcal_alborache_bus_after.webp" alt="" loading="lazy" style="object-position: center bottom" />
+            <span class="pr-count" data-i18n="pr2-n">4 comparisons</span>
+          </button>
+          <div class="pr-body">
+            <div class="pr-kicker" data-i18n="pr2-k">Archviz · Before / After · Alborache</div>
+            <h3 class="pr-headline" data-i18n="pr2-h">A street redesign you can judge before it is built</h3>
+            <p class="pr-text" data-i18n="pr2-t">One-way traffic, continuous roadway and pavement, bollards, tactile paving and a new loading zone. I rebuilt the area as a 3D scene and projected the new design onto it, which kept the lighting realistic, and presented each key spot as an interactive before/after.</p>
+            <p class="pr-tags" data-i18n="pr2-g">Blender Cycles · 3D scene of the existing street · Before/After sliders</p>
+            <div class="pr-links">
+            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_MainStr')" data-i18n="pr-view">View gallery →</button>
             </div>
           </div>
-
-
-        </div>
-        <div
-          class="portfolio-item featured hero-item"
-          data-featured="true"
-          data-cat="simulation"
-          data-title-en="Simulator Scenarios"
-          data-title-es="Escenarios Simulación"
-          onclick="openLightbox('simulation_Scenarios')"
-        >
-          <img
-            src="images/dcal_scenarios_gallery.webp"
-            alt="Simulator Scenarios"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: left center;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Simulator Scenarios</div>
-            <div class="project-cat">
-              Simulation · Blender · 2020 &nbsp;&middot;&nbsp;
-              <span class="img-count">6 images</span>
+        </article>
+        <article class="pr-row reveal">
+          <button type="button" class="pr-media" onclick="openLightbox('archviz_UrbanRenov')" aria-label="From plans alone to a street and two squares you can picture">
+            <img src="images/dcal_avcolom_plaza_14_A.webp" alt="" loading="lazy" style="object-position: center center" />
+            <span class="pr-count" data-i18n="pr3-n">5 images</span>
+          </button>
+          <div class="pr-body">
+            <div class="pr-kicker" data-i18n="pr3-k">Archviz · La Pobla de Vallbona</div>
+            <h3 class="pr-headline" data-i18n="pr3-h">From plans alone to a street and two squares you can picture</h3>
+            <p class="pr-text" data-i18n="pr3-t">I only received the plans, so I scanned the surfaces on site as the base for the 3D geometry. The avenue views are renders integrated into real photographs, and two landmark buildings were modelled from the scans for two further renders.</p>
+            <p class="pr-tags" data-i18n="pr3-g">Blender Cycles · On-site scanning · Photo integration</p>
+            <div class="pr-links">
+            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_UrbanRenov')" data-i18n="pr-view">View gallery →</button>
             </div>
           </div>
-        </div>
-        <div
-          class="portfolio-item"
-          data-cat="motorsport"
-          data-title-en="Indycar 2019"
-          data-title-es="Indycar 2019"
-          onclick="openLightbox('motorsport_indycar')"
-        >
-          <img
-            src="images/dcal_indycar_street_04.webp"
-            alt="Indycar 2019"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center bottom;
-            "
-          />
-
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Super GT500 2016</div>
-            <div class="project-cat">
-              Motorsport · Blender · 2016 &nbsp;&middot;&nbsp;
-              <span class="img-count">7 images</span>
-            </div>
-            <div class="project-sub">Super GT500 2016</div>
-          </div>
-        </div>
-        <div
-          class="portfolio-item featured hero-item"
-          data-featured="true"
-          data-cat="archviz"
-          data-title-en="Main Street Renovation"
-          data-title-es="Renovación Calle Mayor"
-          onclick="openLightbox('archviz_MainStr')"
-        >
-          <img
-            src="images/dcal_alborache_bus_after.webp"
-            alt="Main Street Renovation"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center bottom;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Main Street Renovation</div>
-            <div class="project-cat">
-              Archviz · Before/After · Blender Cycles &nbsp;&middot;&nbsp;
-              <span class="img-count">4 images</span>
-            </div>
-            <div class="project-sub">
-              Main street renovation previsualization. Location: Alborache
-              (Valencia, Spain).
+        </article>
+        <article class="pr-row reveal">
+          <button type="button" class="pr-media" onclick="openLightbox('archviz_TwnSqr')" aria-label="Two design options for a town square, compared with today&#8217;s">
+            <img src="images/dcal_otos-actuacion-01.webp" alt="" loading="lazy" style="object-position: center bottom" />
+            <span class="pr-count" data-i18n="pr4-n">2 comparisons</span>
+          </button>
+          <div class="pr-body">
+            <div class="pr-kicker" data-i18n="pr4-k">Archviz · Before / After · Otos</div>
+            <h3 class="pr-headline" data-i18n="pr4-h">Two design options for a town square, compared with today&#8217;s</h3>
+            <p class="pr-text" data-i18n="pr4-t">Both proposals for the square in Otos are shown from the same viewpoint as the existing square, so the difference between the options is immediate.</p>
+            <p class="pr-tags" data-i18n="pr4-g">Blender Cycles · Before/After sliders</p>
+            <div class="pr-links">
+            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_TwnSqr')" data-i18n="pr-view">View gallery →</button>
             </div>
           </div>
-        </div>
-        <div
-          class="portfolio-item"
-          data-cat="archviz"
-          data-title-en="Town Square Renovation"
-          data-title-es="Renovación Calle Mayor"
-          onclick="openLightbox('archviz_TwnSqr')"
-        >
-          <img
-            src="images/dcal_otos-actuacion-01.webp"
-            alt="Main Street Renovation"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center bottom;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Main Street Renovation</div>
-            <div class="project-cat">
-              Archviz · Before/After · Blender Cycles &nbsp;&middot;&nbsp;
-              <span class="img-count">4 images</span>
-            </div>
-            <div class="project-sub">
-              Main street renovation previsualization. Location: Alborache
-              (Valencia, Spain).
+        </article>
+        <article class="pr-row reveal">
+          <button type="button" class="pr-media" onclick="openLightbox('archviz_MainRd')" aria-label="A main road renovation, shown before and after">
+            <img src="images/dcal_VdA-after.webp" alt="" loading="lazy" style="object-position: center bottom" />
+            <span class="pr-count" data-i18n="pr5-n">Before / After</span>
+          </button>
+          <div class="pr-body">
+            <div class="pr-kicker" data-i18n="pr5-k">Archviz · Before / After · Villar del Arzobispo</div>
+            <h3 class="pr-headline" data-i18n="pr5-h">A main road renovation, shown before and after</h3>
+            <p class="pr-text" data-i18n="pr5-t">Previsualisation of the main road renovation in Villar del Arzobispo, presented as an interactive comparison between the current road and the proposal.</p>
+            <p class="pr-tags" data-i18n="pr5-g">Blender Cycles · Before/After slider</p>
+            <div class="pr-links">
+            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_MainRd')" data-i18n="pr-view">View gallery →</button>
             </div>
           </div>
-        </div>
-        <div
-          class="portfolio-item featured"
-          data-featured="true"
-          data-cat="simulation"
-          data-title-en="Cargo Ships"
-          data-title-es="Cargo Ships"
-          onclick="openLightbox('simulation_Cargo')"
-        >
-          <img
-            src="images/dcal_cargo_gallery.webp"
-            alt="Cargo Ships"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center center;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Cargo Ships</div>
-            <div class="project-cat">
-              Simulation · Blender · 2007-2016 &nbsp;&middot;&nbsp;
-              <span class="img-count">6 images</span>
+        </article>
+        <article class="pr-row reveal">
+          <button type="button" class="pr-media" onclick="openLightbox('archviz_RingRoad')" aria-label="Previsualising the second phase of Elche&#8217;s southern ring road">
+            <img src="images/dcal_elche_hospital__08.webp" alt="" loading="lazy" style="object-position: 65% center" />
+            <span class="pr-count" data-i18n="pr6-n">3 images</span>
+          </button>
+          <div class="pr-body">
+            <div class="pr-kicker" data-i18n="pr6-k">Archviz · Generalitat Valenciana · Elche City Council</div>
+            <h3 class="pr-headline" data-i18n="pr6-h">Previsualising the second phase of Elche&#8217;s southern ring road</h3>
+            <p class="pr-text" data-i18n="pr6-t">Aerial and road-level views of the new ring road across the hospital area, the golf area and a roundabout approach.</p>
+            <p class="pr-tags" data-i18n="pr6-g">Blender Cycles · Aerial and road-level views</p>
+            <div class="pr-links">
+            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_RingRoad')" data-i18n="pr-view">View gallery →</button>
             </div>
           </div>
-        </div>
-        <div
-          class="portfolio-item"
-          data-cat="archviz"
-          data-title-en="Main Road Renovation"
-          data-title-es="Renovación Carretera Principal"
-          onclick="openLightbox('archviz_MainRd')"
-        >
-          <img
-            src="images/dcal_VdA-after.webp"
-            alt="Main Street Renovation"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center bottom;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Main Street Renovation</div>
-            <div class="project-cat">
-              Archviz · Before/After · Blender Cycles &nbsp;&middot;&nbsp;
-              <span class="img-count">4 images</span>
-            </div>
-            <div class="project-sub">
-              Main road renovation previsualization. Location: Alborache
-              (Valencia, Spain).
+        </article>
+        <article class="pr-row reveal">
+          <button type="button" class="pr-media" onclick="openLightbox('motorsport_FE')" aria-label="Race cars lean enough for real-time driver training">
+            <img src="images/dcal_Formula_E_gen2_Audi-logos_top_side.webp" alt="" loading="lazy" style="object-position: center center" />
+            <span class="pr-count" data-i18n="pr7-n">9 galleries</span>
+          </button>
+          <div class="pr-body">
+            <div class="pr-kicker" data-i18n="pr7-k">Real-time · Motorsport simulator · 2016–2020</div>
+            <h3 class="pr-headline" data-i18n="pr7-h">Race cars lean enough for real-time driver training</h3>
+            <p class="pr-text" data-i18n="pr7-t">Vehicle models for a motorsport simulator that racing brands used to train drivers. Each car keeps a tight polygon budget, around 30–47k triangles including cockpit, wheels and steering wheel, across Formula E, IndyCar, NASCAR, Super Formula, Super GT500, Formula 2, STC 2000 and Stock Car Brasil.</p>
+            <p class="pr-tags" data-i18n="pr7-g">Blender · Real-time vehicle assets</p>
+            <div class="pr-links">
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_FE')">Formula E Gen2</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_GTR')">Nismo GT-R GT500 2018</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_indycar')">IndyCar 2019</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_SuperGT')">Super GT500 2016</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_F2')" data-i18n="pr7-l5">Formula 2</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_SF')">Super Formula 2019</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_STC')">STC 2000 2019</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_NSC')">NASCAR 2019</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('motorsport_StockCar')">StockCar Brasil 2018</button>
             </div>
           </div>
-        </div>
-        <div
-          class="portfolio-item"
-          data-cat="archviz"
-          data-title-en="Urban renovation"
-          data-title-es="Renovación urbana"
-          data-sub-en="Urban renovation of one street and two squares at La Pobla de Vallbona, Valencia (Spain)"
-          data-sub-es="Renovación urbana de una calle y dos plazas en La Pobla de Vallbona, Valencia (España)"
-          onclick="openLightbox('archviz_UrbanRenov')"
-        >
-          <img
-            src="images/dcal_avcolom_plaza_14_A.webp"
-            alt="Urban renovation"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center center;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Urban renovation</div>
-            <div class="project-cat">
-              Archviz · Blender · Blender Cycles &nbsp;&middot;&nbsp;
-              <span class="img-count">5 images</span>
-            </div>
-            <div class="project-sub">
-              Urban renovation of one street and two squares at La Pobla de Vallbona, Valencia (Spain)
+        </article>
+        <article class="pr-row reveal">
+          <button type="button" class="pr-media" onclick="openLightbox('simulation_Cargo')" aria-label="Ships and port machinery to practise on before the real thing">
+            <img src="images/dcal_cargo_gallery.webp" alt="" loading="lazy" style="object-position: center center" />
+            <span class="pr-count" data-i18n="pr8-n">3 galleries</span>
+          </button>
+          <div class="pr-body">
+            <div class="pr-kicker" data-i18n="pr8-k">Real-time · Training simulators · Port of Valencia</div>
+            <h3 class="pr-headline" data-i18n="pr8-h">Ships and port machinery to practise on before the real thing</h3>
+            <p class="pr-text" data-i18n="pr8-t">Learning simulators for the Port of Valencia. Cargo ships of different sizes and deck types to practise placing containers in holds and handling hatch covers, plus the machines around them: mobile crane, straddle carrier, transtainer, reachstacker, trailer tractor, two forklifts and a cargo truck.</p>
+            <p class="pr-tags" data-i18n="pr8-g">Blender · Real-time assets · Scenarios</p>
+            <div class="pr-links">
+            <button type="button" class="pr-btn" onclick="openLightbox('simulation_Cargo')" data-i18n="pr8-l1">Cargo ships</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('simulation_HeavyMachineryHarbour')" data-i18n="pr8-l2">Harbour machinery</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('simulation_Scenarios')" data-i18n="pr8-l3">Scenarios</button>
             </div>
           </div>
-        </div>
-        <div
-          class="portfolio-item"
-          data-cat="archviz"
-          data-title-en="Ring road previsualization"
-          data-title-es="Previsualización de circunvalación"
-          data-sub-en="Ring road around Elche (Spain) previsualization"
-          data-sub-es="Previsualización de la ronda de circunvalación de Elche (España)"
-          onclick="openLightbox('archviz_RingRoad')"
-        >
-          <img
-            src="images/dcal_elche_hospital__08.webp"
-            alt="Ring road previsualization"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: 65% center;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Ring road previsualization</div>
-            <div class="project-cat">
-              Archviz · Blender · Blender Cycles &nbsp;&middot;&nbsp;
-              <span class="img-count">3 images</span>
-            </div>
-            <div class="project-sub">
-              Ring road around Elche (Spain) previsualization
+        </article>
+        <article class="pr-row reveal">
+          <button type="button" class="pr-media" onclick="openLightbox('simulation_HeavyMachinery')" aria-label="Heavy mining machines and an open-pit mine for operator training">
+            <img src="images/CAT_994D02.webp" alt="" loading="lazy" style="object-position: center center" />
+            <span class="pr-count" data-i18n="pr9-n">2 galleries</span>
+          </button>
+          <div class="pr-body">
+            <div class="pr-kicker" data-i18n="pr9-k">Real-time · Training simulators · Chile · 2013</div>
+            <h3 class="pr-headline" data-i18n="pr9-h">Heavy mining machines and an open-pit mine for operator training</h3>
+            <p class="pr-text" data-i18n="pr9-t">In 2013 a mining company in Chile commissioned several machines and an open-pit mine scenario so its operators could learn to handle them in a simulator.</p>
+            <p class="pr-tags" data-i18n="pr9-g">Blender · Real-time assets</p>
+            <div class="pr-links">
+            <button type="button" class="pr-btn" onclick="openLightbox('simulation_HeavyMachinery')" data-i18n="pr9-l1">Mining machinery</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('simulation_Scenarios')" data-i18n="pr9-l2">Scenarios</button>
             </div>
           </div>
-        </div>
-        <div
-          class="portfolio-item featured"
-          data-featured="true"
-          data-cat="motorsport"
-          data-title-en="Formula 2"
-          data-title-es="Formula 2"
-          onclick="openLightbox('motorsport_F2')"
-        >
-          <img
-            src="images/dcal_formula2_front.webp"
-            alt="Formula 2"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center center;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Formula 2</div>
-            <div class="project-cat">
-              Motorsport · Blender · Blender Cycles &nbsp;&middot;&nbsp;
-              <span class="img-count">5 images</span>
-            </div>
-            <div class="project-sub">
-              Formula 2 2020. 39k triangles including chassis, cockpit, wheels
-              and steering wheel.
+        </article>
+        <article class="pr-row reveal">
+          <button type="button" class="pr-media" onclick="openLightbox('simulation_Car')" aria-label="Road cars built to run smoothly in a driving simulator">
+            <img src="images/bmw_x5_front_back.webp" alt="" loading="lazy" style="object-position: center bottom" />
+            <span class="pr-count" data-i18n="pr10-n">7 images</span>
+          </button>
+          <div class="pr-body">
+            <div class="pr-kicker" data-i18n="pr10-k">Real-time · Driving simulator</div>
+            <h3 class="pr-headline" data-i18n="pr10-h">Road cars built to run smoothly in a driving simulator</h3>
+            <p class="pr-text" data-i18n="pr10-t">Vehicle models for car driving simulators, built with a lean polygon budget so they run in real time.</p>
+            <p class="pr-tags" data-i18n="pr10-g">Blender · Real-time assets</p>
+            <div class="pr-links">
+            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('simulation_Car')" data-i18n="pr-view">View gallery →</button>
             </div>
           </div>
-        </div>
-        <div
-          class="portfolio-item"
-          data-cat="motorsport"
-          data-title-en="Super GT500 2016"
-          data-title-es="Super GT500 2016"
-          onclick="openLightbox('motorsport_SuperGT')"
-        >
-          <img
-            src="images/dcal_lexus_fastlap-lc500.webp"
-            alt="Super GT500 2016"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center bottom;
-            "
-          />          
-
-
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Formula E Gen2</div>
-            <div class="project-cat">
-              Motorsport · Blender · Blender Cycles &nbsp;&middot;&nbsp;
-              <span class="img-count">4 images</span>
-            </div>
-            <div class="project-sub">Car models for Driving simulators</div>
-          </div>
-        </div>
-        <div
-          class="portfolio-item"
-          data-cat="motorsport"
-          data-title-en="Super Formula 2019"
-          data-title-es="Super Formula 2019"
-          onclick="openLightbox('motorsport_SF')"
-        >
-          <img
-            src="images/dcal_superformula_jmcs_render_front_4545.webp"
-            alt="Super Formula 2019"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center center;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Super Formula 2019</div>
-            <div class="project-cat">
-              Motorsport · Blender · Blender Cycles &nbsp;&middot;&nbsp;
-              <span class="img-count">6 images</span>
-            </div>
-            <div class="project-sub">
-              Super Formula 2019 model. 34k triangles including cockpit, wheels
-              and steering wheel.
+        </article>
+        <article class="pr-row reveal">
+          <button type="button" class="pr-media" onclick="openLightbox('other_Gunnimals')" aria-label="Range beyond archviz and simulation">
+            <img src="images/dcal_gunnimals_03.webp" alt="" loading="lazy" style="object-position: center center" />
+            <span class="pr-count" data-i18n="pr11-n">3 galleries</span>
+          </button>
+          <div class="pr-body">
+            <div class="pr-kicker" data-i18n="pr11-k">Game art · Sculpting · Props</div>
+            <h3 class="pr-headline" data-i18n="pr11-h">Range beyond archviz and simulation</h3>
+            <p class="pr-text" data-i18n="pr11-t">Smaller pieces that show range: art for the mobile game Gunnimals, a ZBrush sculpt and a road bike model with before/after.</p>
+            <p class="pr-tags" data-i18n="pr11-g">Blender · ZBrush</p>
+            <div class="pr-links">
+            <button type="button" class="pr-btn" onclick="openLightbox('other_Gunnimals')">Gunnimals - Mobile Game</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('other_Sculpt')" data-i18n="pr11-l2">Sculpt</button>
+            <button type="button" class="pr-btn" onclick="openLightbox('simulation_RoadBike')" data-i18n="pr11-l3">Road bike</button>
             </div>
           </div>
-        </div>
-        <div
-          class="portfolio-item"
-          data-cat="motorsport"
-          data-title-en="STC 2000 2019"
-          data-title-es="STC 2000 2019"
-          onclick="openLightbox('motorsport_STC')"
-        >
-          <img
-            src="images/dcal_stc2000-render-front-left-02.webp"
-            alt="STC 2000 2019"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center center;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">STC 2000 2019</div>
-            <div class="project-cat">
-              Motorsport · Blender · Blender Cycles &nbsp;&middot;&nbsp;
-              <span class="img-count">6 images</span>
-            </div>
-            <div class="project-sub">
-              STC 2000 Toyota 2019 model. 32k triangles including cockpit,
-              wheels and steering wheel.
-            </div>
-          </div>
-        </div>
-        <div
-          class="portfolio-item"
-          data-cat="simulation"
-          data-title-en="Heavy Machinery - Mining"
-          data-title-es="Maquinaria Pesada - Minería"
-          onclick="openLightbox('simulation_HeavyMachinery')"
-        >
-          <img
-            src="images/CAT_994D02.webp"
-            alt="Heavy Machinery"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center center;
-            "
-          />
-
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Heavy Machinery - Harbour and Logistics</div>
-            <div class="project-cat">
-              Simulation · Blender · 2011-2016 &nbsp;&middot;&nbsp;
-              <span class="img-count">6 images</span>
-            </div>
-            <div class="project-sub">Heavy Machinery for Mining Simulators.</div>
-          </div>
-        </div>
-        <div
-          class="portfolio-item"
-          data-cat="simulation"
-          data-title-en="Heavy Machinery - Harbour and Logistics"
-          data-title-es="Maquinaria Pesada - Puerto y Logística"
-          onclick="openLightbox('simulation_HeavyMachineryHarbour')"
-        >
-          <img
-            src="images/dcal_gallery_machinery.webp"
-            alt="Heavy Machinery Harbour"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center center;
-            "
-          />
-          
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Car Driving Simulator</div>
-            <div class="project-cat">
-              Simulation · Blender · 2007-2010 &nbsp;&middot;&nbsp;
-              <span class="img-count">7 images</span>
-            </div>
-            <div class="project-sub">Several Heavy Machinery Models for Harbour and Logistics simulators.</div>
-          </div>
-        </div>
-        <div
-          class="portfolio-item"
-          data-cat="simulation"
-          data-title-en="Car Driving Simulator"
-          data-title-es="Simulador de conducción"
-          onclick="openLightbox('simulation_Car')"
-        >
-          <img
-            src="images/bmw_x5_front_back.webp"
-            alt="Car Driving Simulator"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center bottom;
-            "
-          />
-
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Indycar 2019</div>
-            <div class="project-cat">
-              Motorsport · Blender · 2019 &nbsp;&middot;&nbsp;
-              <span class="img-count">7 images</span>
-            </div>
-            <div class="project-sub">Indycar 2019</div>
-          </div>
-        </div>
-        <div
-          class="portfolio-item"
-          data-cat="simulation"
-          data-title-en="Road bike"
-          data-title-es="Road bike"
-          onclick="openLightbox('simulation_RoadBike')"
-        >
-          <img
-            src="images/dcal_road_bike_02.webp"
-            alt="Road bike"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center center;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Road bike</div>
-            <div class="project-cat">
-              Simulation &nbsp;&middot;&nbsp;
-              <span class="img-count">2 images</span>
-            </div>
-          </div>
-        </div>
-        <div
-          class="portfolio-item"
-          data-cat="motorsport"
-          data-title-en="NASCAR 2019"
-          data-title-es="NASCAR 2019"
-          onclick="openLightbox('motorsport_NSC')"
-        >
-          <img
-            src="images/dcal_nascar_front.webp"
-            alt="NASCAR 2019"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center center;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">NASCAR 2019</div>
-            <div class="project-cat">
-              Motorsport · Blender · Blender Cycles &nbsp;&middot;&nbsp;
-              <span class="img-count">5 images</span>
-            </div>
-            <div class="project-sub">
-              Chevrolet Camaro ZL1 2018 from NASCAR.
-            </div>
-          </div>
-        </div>
-        <div
-          class="portfolio-item"
-          data-cat="motorsport"
-          data-title-en="StockCar Brasil 2018"
-          data-title-es="StockCar Brasil 2018"
-          onclick="openLightbox('motorsport_StockCar')"
-        >
-          <img
-            src="images/dcal_stock_car_render_01.webp"
-            alt="StockCar Brasil 2018"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center bottom;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">StockCar Brasil 2018</div>
-            <div class="project-cat">
-              Motorsport · Blender · Blender Cycles &nbsp;&middot;&nbsp;
-              <span class="img-count">10 images</span>
-            </div>
-            <div class="project-sub">
-              Stock car 2017-2019 3D model for StockCar Brazilian Championship.
-            </div>
-          </div>
-        </div>        
-        <div
-          class="portfolio-item"
-          data-cat="other"
-          data-title-en="Sculpt"
-          data-title-es="Sculpt"
-          onclick="openLightbox('other_Sculpt')"
-        >
-          <img
-            src="images/dcal_sculpt_shrek.webp"
-            alt="Sculpt"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center center;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Sculpt</div>
-            <div class="project-cat">
-              Other · ZBrush &nbsp;&middot;&nbsp;
-              <span class="img-count">3 images</span>
-            </div>
-          </div>
-        </div>
-        <div
-          class="portfolio-item"
-          data-cat="other"
-          data-title-en="Gunnimals - Mobile Game"
-          data-title-es="Gunnimals - Mobile Game"
-          onclick="openLightbox('other_Gunnimals')"
-        >
-          <img
-            src="images/dcal_gunnimals_03.webp"
-            alt="Gunnimals - Mobile Game"
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              object-position: center center;
-            "
-          />
-          <div class="portfolio-overlay">
-            <div class="project-title pj-title">Gunnimals - Mobile Game</div>
-            <div class="project-cat">
-              Other &nbsp;&middot;&nbsp;
-              <span class="img-count">7 images</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <button class="portfolio-arrow portfolio-arrow-left" id="portfolio-arrow-left" onclick="scrollPortfolio(-1)" aria-label="Scroll left">
-        <span class="portfolio-arrow-icon">&lsaquo;</span>
-      </button>
-      <button class="portfolio-arrow portfolio-arrow-right" id="portfolio-arrow-right" onclick="scrollPortfolio(1)" aria-label="Scroll right">
-        <span class="portfolio-arrow-icon">&rsaquo;</span>
-      </button>
-      <div class="portfolio-fade portfolio-fade-left" id="portfolio-fade-left" aria-hidden="true"></div>
-      <div class="portfolio-fade portfolio-fade-right" id="portfolio-fade-right" aria-hidden="true"></div>
+        </article>
       </div>
     </section>
     <section id="about">
@@ -1288,10 +783,5 @@
     </div>
     <script src="scripts/lang.js"></script>
     <script src="scripts/lightbox.js"></script>
-    <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        filterProjects('selection', null);
-      });
-    </script>
   </body>
 </html>

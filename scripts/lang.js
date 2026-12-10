@@ -3,8 +3,73 @@ const T = {
     'nav-portfolio': 'Portfolio', 'nav-about': 'About', 'nav-process': 'Process', 'nav-contact': 'Contact',
     'hero-desc': '19 years turning ideas into visual reality. Specialised in archviz and vehicle simulation.',
     'hero-cta': 'View portfolio \u2192', 'stat1': 'Years of experience', 'stat2': 'Completed projects', 'stat3': 'Main sectors',
-    'portfolio-label': 'Work', 'portfolio-title': 'Selected projects',
-    'f-archviz': 'Archviz', 'f-simulation': 'Simulation', 'f-motorsport': 'Motorsport', 'f-other': 'Other',
+    'portfolio-label': 'Work',
+    "portfolio-title": "Selected projects",
+    "portfolio-intro": "Each project started with a question: what does the viewer need to see, decide or practise? These are the answers.",
+    "pr-view": "View gallery →",
+    "pr1-k": "Archviz · Diputación de Valencia",
+    "pr1-h": "A cycle and pedestrian overpass, seen before it exists",
+    "pr1-t": "Linking Sueca and Fortaleny. Good photo viewpoints were hard to find, so I combined the plans with terrain elevation data to place the 3D model in a faithful setting, then delivered day and night aerials, highway views, a bridge walkthrough and a video.",
+    "pr1-g": "Blender Cycles · Terrain elevation data · Video",
+    "pr1-n": "6 images + video",
+    "pr2-k": "Archviz · Before / After · Alborache",
+    "pr2-h": "A street redesign you can judge before it is built",
+    "pr2-t": "One-way traffic, continuous roadway and pavement, bollards, tactile paving and a new loading zone. I rebuilt the area as a 3D scene and projected the new design onto it, which kept the lighting realistic, and presented each key spot as an interactive before/after.",
+    "pr2-g": "Blender Cycles · 3D scene of the existing street · Before/After sliders",
+    "pr2-n": "4 comparisons",
+    "pr3-k": "Archviz · La Pobla de Vallbona",
+    "pr3-h": "From plans alone to a street and two squares you can picture",
+    "pr3-t": "I only received the plans, so I scanned the surfaces on site as the base for the 3D geometry. The avenue views are renders integrated into real photographs, and two landmark buildings were modelled from the scans for two further renders.",
+    "pr3-g": "Blender Cycles · On-site scanning · Photo integration",
+    "pr3-n": "5 images",
+    "pr4-k": "Archviz · Before / After · Otos",
+    "pr4-h": "Two design options for a town square, compared with today's",
+    "pr4-t": "Both proposals for the square in Otos are shown from the same viewpoint as the existing square, so the difference between the options is immediate.",
+    "pr4-g": "Blender Cycles · Before/After sliders",
+    "pr4-n": "2 comparisons",
+    "pr5-k": "Archviz · Before / After · Villar del Arzobispo",
+    "pr5-h": "A main road renovation, shown before and after",
+    "pr5-t": "Previsualisation of the main road renovation in Villar del Arzobispo, presented as an interactive comparison between the current road and the proposal.",
+    "pr5-g": "Blender Cycles · Before/After slider",
+    "pr5-n": "Before / After",
+    "pr6-k": "Archviz · Generalitat Valenciana · Elche City Council",
+    "pr6-h": "Previsualising the second phase of Elche's southern ring road",
+    "pr6-t": "Aerial and road-level views of the new ring road across the hospital area, the golf area and a roundabout approach.",
+    "pr6-g": "Blender Cycles · Aerial and road-level views",
+    "pr6-n": "3 images",
+    "pr7-k": "Real-time · Motorsport simulator · 2016–2020",
+    "pr7-h": "Race cars lean enough for real-time driver training",
+    "pr7-t": "Vehicle models for a motorsport simulator that racing brands used to train drivers. Each car keeps a tight polygon budget, around 30–47k triangles including cockpit, wheels and steering wheel, across Formula E, IndyCar, NASCAR, Super Formula, Super GT500, Formula 2, STC 2000 and Stock Car Brasil.",
+    "pr7-g": "Blender · Real-time vehicle assets",
+    "pr7-n": "9 galleries",
+    "pr7-l5": "Formula 2",
+    "pr8-k": "Real-time · Training simulators · Port of Valencia",
+    "pr8-h": "Ships and port machinery to practise on before the real thing",
+    "pr8-t": "Learning simulators for the Port of Valencia. Cargo ships of different sizes and deck types to practise placing containers in holds and handling hatch covers, plus the machines around them: mobile crane, straddle carrier, transtainer, reachstacker, trailer tractor, two forklifts and a cargo truck.",
+    "pr8-g": "Blender · Real-time assets · Scenarios",
+    "pr8-n": "3 galleries",
+    "pr8-l1": "Cargo ships",
+    "pr8-l2": "Harbour machinery",
+    "pr8-l3": "Scenarios",
+    "pr9-k": "Real-time · Training simulators · Chile · 2013",
+    "pr9-h": "Heavy mining machines and an open-pit mine for operator training",
+    "pr9-t": "In 2013 a mining company in Chile commissioned several machines and an open-pit mine scenario so its operators could learn to handle them in a simulator.",
+    "pr9-g": "Blender · Real-time assets",
+    "pr9-n": "2 galleries",
+    "pr9-l1": "Mining machinery",
+    "pr9-l2": "Scenarios",
+    "pr10-k": "Real-time · Driving simulator",
+    "pr10-h": "Road cars built to run smoothly in a driving simulator",
+    "pr10-t": "Vehicle models for car driving simulators, built with a lean polygon budget so they run in real time.",
+    "pr10-g": "Blender · Real-time assets",
+    "pr10-n": "7 images",
+    "pr11-k": "Game art · Sculpting · Props",
+    "pr11-h": "Range beyond archviz and simulation",
+    "pr11-t": "Smaller pieces that show range: art for the mobile game Gunnimals, a ZBrush sculpt and a road bike model with before/after.",
+    "pr11-g": "Blender · ZBrush",
+    "pr11-n": "3 galleries",
+    "pr11-l2": "Sculpt",
+    "pr11-l3": "Road bike",
     'about-label': 'About', 'about-title': 'About me.',
     'about-p1': 'I\u2019m <strong>Daniel Cal</strong>, a 3D generalist based in Valencia, Spain. Since 2007 I\u2019ve been turning ideas, blueprints and sketches into images that communicate, convince and inspire.',
     'about-p2': 'My speciality is <strong>architectural visualisation</strong> and <strong>vehicle simulation</strong>, though I\u2019ve worked on interior design, product and animation projects for clients across Spain.',
@@ -33,8 +98,73 @@ const T = {
     'nav-portfolio': 'Portfolio', 'nav-about': 'Sobre m\u00ed', 'nav-process': 'Proceso', 'nav-contact': 'Contacto',
     'hero-desc': '19 a\u00f1os convirtiendo ideas en realidad visual. Especializado en archviz y simulaci\u00f3n.',
     'hero-cta': 'Ver portfolio \u2192', 'stat1': 'A\u00f1os de experiencia', 'stat2': 'Proyectos completados', 'stat3': 'Sectores principales',
-    'portfolio-label': 'Trabajos', 'portfolio-title': 'Proyectos seleccionados',
-    'f-archviz': 'Archviz', 'f-simulation': 'Simulaci\u00f3n', 'f-motorsport': 'Motorsport', 'f-other': 'Otros',
+    'portfolio-label': 'Trabajos',
+    "portfolio-title": "Proyectos seleccionados",
+    "portfolio-intro": "Cada proyecto empezó con una pregunta: ¿qué necesita ver, decidir o practicar quien lo usa? Estas son las respuestas.",
+    "pr-view": "Ver galería →",
+    "pr1-k": "Archviz · Diputación de Valencia",
+    "pr1-h": "Una pasarela ciclopeatonal que se ve antes de existir",
+    "pr1-t": "Une Sueca y Fortaleny. Era difícil encontrar puntos de fotografía con buena vista, así que combiné los planos con datos de elevación del terreno para situar el modelo 3D en un entorno fiel, y entregué aéreas de día y de noche, vistas de la carretera, un recorrido por la pasarela y un vídeo.",
+    "pr1-g": "Blender Cycles · Datos de elevación del terreno · Vídeo",
+    "pr1-n": "6 imágenes + vídeo",
+    "pr2-k": "Archviz · Antes / Después · Alborache",
+    "pr2-h": "Un rediseño de calle que se puede valorar antes de construirlo",
+    "pr2-t": "Tráfico en un solo sentido, plataforma única de calzada y acera, bolardos, pavimento táctil y una nueva zona de carga y descarga. Reproduje la zona en una escena 3D y proyecté sobre ella el diseño nuevo, lo que mantuvo la iluminación realista, y presenté cada punto clave como un antes/después interactivo.",
+    "pr2-g": "Blender Cycles · Escena 3D de la calle existente · Sliders antes/después",
+    "pr2-n": "4 comparativas",
+    "pr3-k": "Archviz · La Pobla de Vallbona",
+    "pr3-h": "De unos simples planos a una calle y dos plazas que ya se ven",
+    "pr3-t": "Solo recibí los planos, así que escaneé las superficies in situ como base de la geometría 3D. Las vistas generales de la avenida integran los renders sobre fotografías reales, y dos edificios singulares se modelaron a partir de los escaneos para otros dos renders.",
+    "pr3-g": "Blender Cycles · Escaneo in situ · Integración en fotografía",
+    "pr3-n": "5 imágenes",
+    "pr4-k": "Archviz · Antes / Después · Otos",
+    "pr4-h": "Dos opciones de diseño para una plaza, frente al estado actual",
+    "pr4-t": "Las dos propuestas para la plaza de Otos se muestran desde el mismo punto de vista que la plaza actual, de modo que la diferencia entre las opciones se entiende al instante.",
+    "pr4-g": "Blender Cycles · Sliders antes/después",
+    "pr4-n": "2 comparativas",
+    "pr5-k": "Archviz · Antes / Después · Villar del Arzobispo",
+    "pr5-h": "La renovación de una carretera principal, antes y después",
+    "pr5-t": "Previsualización de la renovación de la carretera principal de Villar del Arzobispo, presentada como una comparación interactiva entre la carretera actual y la propuesta.",
+    "pr5-g": "Blender Cycles · Slider antes/después",
+    "pr5-n": "Antes / Después",
+    "pr6-k": "Archviz · Generalitat Valenciana · Ayuntamiento de Elche",
+    "pr6-h": "Previsualización de la segunda fase de la Ronda Sur de Elche",
+    "pr6-t": "Vistas aéreas y a pie de carretera de la nueva ronda en la zona del hospital, la zona del golf y el acceso a una glorieta.",
+    "pr6-g": "Blender Cycles · Vistas aéreas y a pie de carretera",
+    "pr6-n": "3 imágenes",
+    "pr7-k": "Tiempo real · Simulador de motorsport · 2016–2020",
+    "pr7-h": "Coches de competición lo bastante ligeros para entrenar pilotos en tiempo real",
+    "pr7-t": "Modelos de vehículos para un simulador de motorsport que marcas de competición usaban para entrenar pilotos. Cada coche mantiene un presupuesto de polígonos ajustado, de unos 30 a 47k triángulos incluyendo cockpit, ruedas y volante, en categorías como Fórmula E, IndyCar, NASCAR, Super Formula, Super GT500, Fórmula 2, STC 2000 y Stock Car Brasil.",
+    "pr7-g": "Blender · Assets de vehículos en tiempo real",
+    "pr7-n": "9 galerías",
+    "pr7-l5": "Fórmula 2",
+    "pr8-k": "Tiempo real · Simuladores de aprendizaje · Puerto de Valencia",
+    "pr8-h": "Barcos y maquinaria de puerto para practicar antes de operar los reales",
+    "pr8-t": "Simuladores de aprendizaje para el puerto de Valencia. Barcos de carga de distintos tamaños y tipos de cubierta para entrenar la entrada de contenedores en bodegas y el manejo de tapas de cubierta, más la maquinaria que los rodea: grúa móvil, straddle carrier, transtainer, reachstacker, tractor de remolques, dos carretillas elevadoras y un camión de mercancías.",
+    "pr8-g": "Blender · Assets en tiempo real · Escenarios",
+    "pr8-n": "3 galerías",
+    "pr8-l1": "Barcos de carga",
+    "pr8-l2": "Maquinaria de puerto",
+    "pr8-l3": "Escenarios",
+    "pr9-k": "Tiempo real · Simuladores de aprendizaje · Chile · 2013",
+    "pr9-h": "Maquinaria minera y una mina a cielo abierto para formar operadores",
+    "pr9-t": "En 2013 una empresa minera de Chile encargó varias máquinas y un escenario de mina a cielo abierto para que sus operadores aprendieran a manejarlas en un simulador.",
+    "pr9-g": "Blender · Assets en tiempo real",
+    "pr9-n": "2 galerías",
+    "pr9-l1": "Maquinaria minera",
+    "pr9-l2": "Escenarios",
+    "pr10-k": "Tiempo real · Simulador de conducción",
+    "pr10-h": "Coches de calle pensados para funcionar con fluidez en un simulador de conducción",
+    "pr10-t": "Modelos de vehículos para simuladores de conducción, construidos con un presupuesto de polígonos ajustado para que funcionen en tiempo real.",
+    "pr10-g": "Blender · Assets en tiempo real",
+    "pr10-n": "7 imágenes",
+    "pr11-k": "Arte para juegos · Escultura · Props",
+    "pr11-h": "Versatilidad más allá del archviz y la simulación",
+    "pr11-t": "Piezas más pequeñas que muestran versatilidad: arte para el juego móvil Gunnimals, una escultura en ZBrush y un modelo de bicicleta de carretera con antes/después.",
+    "pr11-g": "Blender · ZBrush",
+    "pr11-n": "3 galerías",
+    "pr11-l2": "Escultura",
+    "pr11-l3": "Bicicleta de carretera",
     'about-label': 'Sobre m\u00ed', 'about-title': '19 a\u00f1os haciendo im\u00e1genes que hablan.',
     'about-p1': 'Soy <strong>Daniel Cal</strong>, generalista 3D con base en Valencia. Desde 2007 convierto ideas, planos y bocetos en im\u00e1genes que comunican, convencen y emocionan.',
     'about-p2': 'Mi especialidad es la <strong>visualizaci\u00f3n arquitect\u00f3nica</strong> y la <strong>simulaci\u00f3n de veh\u00edculos</strong>, aunque he trabajado en proyectos de interiorismo, producto y animaci\u00f3n para clientes de toda Espa\u00f1a.',
@@ -69,14 +199,9 @@ function applyLang(l) {
     const el = document.getElementById(id);
     if (el) el.innerHTML = t[id];
   });
-  document.querySelectorAll('.pj-title').forEach(el => {
-    const item = el.closest('.portfolio-item');
-    if (item) { const title = l === 'en' ? item.dataset.titleEn : item.dataset.titleEs; if (title) el.textContent = title; }
-  });
-  document.querySelectorAll('.portfolio-item').forEach(item => {
-    const sub = item.querySelector('.project-sub');
-    const text = l === 'en' ? item.dataset.subEn : item.dataset.subEs;
-    if (sub && text) sub.textContent = text;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = t[el.dataset.i18n];
+    if (v != null) el.innerHTML = v;
   });
   document.documentElement.lang = l;
 }
@@ -91,53 +216,6 @@ const obs = new IntersectionObserver((entries) => {
   entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 80); obs.unobserve(e.target); } });
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-function filterProjects(cat, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  const items = document.querySelectorAll('.portfolio-item');
-  items.forEach(item => {
-    item.classList.remove('featured');
-    if (cat === 'selection') {
-      item.style.display = item.dataset.featured === 'true' ? '' : 'none';
-    } else {
-      item.style.display = item.dataset.cat === cat ? '' : 'none';
-    }
-  });
-  document.querySelectorAll('[data-featured="true"]').forEach(item => item.classList.add('featured'));
-  const grid = document.getElementById('portfolio-grid');
-  if (grid) grid.scrollLeft = 0;
-  updatePortfolioArrows();
-}
-
-function updatePortfolioArrows() {
-  const grid = document.getElementById('portfolio-grid');
-  const left = document.getElementById('portfolio-arrow-left');
-  const right = document.getElementById('portfolio-arrow-right');
-  const fadeLeft = document.getElementById('portfolio-fade-left');
-  const fadeRight = document.getElementById('portfolio-fade-right');
-  if (!grid) return;
-  const maxScroll = grid.scrollWidth - grid.clientWidth;
-  const showLeft = grid.scrollLeft > 8;
-  const showRight = maxScroll > 8 && grid.scrollLeft < maxScroll - 8;
-  if (left) left.classList.toggle('is-visible', showLeft);
-  if (right) right.classList.toggle('is-visible', showRight);
-  if (fadeLeft) fadeLeft.classList.toggle('is-visible', showLeft);
-  if (fadeRight) fadeRight.classList.toggle('is-visible', showRight);
-}
-
-function scrollPortfolio(dir) {
-  const grid = document.getElementById('portfolio-grid');
-  if (!grid) return;
-  grid.scrollBy({ left: dir * grid.clientWidth * 0.85, behavior: 'smooth' });
-}
-
-(function initPortfolioScroll() {
-  const grid = document.getElementById('portfolio-grid');
-  if (!grid) return;
-  grid.addEventListener('scroll', updatePortfolioArrows);
-  window.addEventListener('resize', updatePortfolioArrows);
-  updatePortfolioArrows();
-})();
 window.addEventListener('scroll', () => {
   document.querySelector('nav').style.boxShadow = window.scrollY > 20 ? '0 2px 20px rgba(0,0,0,0.4)' : 'none';
 });

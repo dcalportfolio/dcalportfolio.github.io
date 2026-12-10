@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/webp" href="images/DC_icon_white_III.webp" />
+    <link rel="apple-touch-icon" href="images/DC_icon_white_III.webp" />
+    <title>Daniel Cal — 3D Generalist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/style.css" />
+  </head>
+
+  <body>
+    <nav>
+      <a href="#" class="nav-logo">
+        <img src="images/DC_icon_white_III.webp" alt="" class="logo-icon" />
+        Daniel Cal
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#portfolio" id="nav-portfolio">Portfolio</a></li>
+          <li><a href="#about" id="nav-about">About</a></li>
+          <li><a href="#process" id="nav-process">Process</a></li>
+          <li><a href="#contact" id="nav-contact">Contact</a></li>
+        </ul>
+        <button class="lang-btn" onclick="toggleLang()" id="lang-btn">
+          <span class="lang-flag" id="lang-flag">🇪🇸</span>
+          <span id="lang-label">ES</span>
+        </button>
+      </div>
+    </nav>
+    <section class="hero">
+      <div class="hero-carousel" id="hero-carousel"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <h1 class="hero-title hero-title" id="hero-title">
+          Daniel Cal <span id="hero-title-span"><br />
+          3D Artist</span>
+        </h1>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">19</div>
+            <div class="section-label" id="stat1">Years of experience</div>
+          </div>
+          <div>
+            <div class="stat-num">+200</div>
+            <div class="section-label" id="stat2">Completed projects</div>
+          </div>
+          <div>
+            <div class="stat-num">3</div>
+            <div class="section-label" id="stat3">Main sectors</div>
+          </div>
+        </div>
+        <a href="#portfolio" class="hero-cta" id="hero-cta"
+          >View portfolio &rarr;</a
+        >
+      </div>
+      <div class="hero-dots" id="hero-dots"></div>
+    </section>
+    <section id="portfolio">
+      <div class="section-header reveal">
+        <span class="section-label" id="portfolio-label">Work</span>
+        <div class="section-rule"></div>
+      </div>
+      <div class="filter-bar filter-bar-prominent reveal">
+        <button
+          class="filter-btn"
+          onclick="filterProjects('archviz', this)"
+          id="f-archviz"
+        >
+          Archviz
+        </button>
+        <button
+          class="filter-btn"
+          onclick="filterProjects('simulation', this)"
+          id="f-simulation"
+        >
+          Simulation
+        </button>
+        <button
+          class="filter-btn"
+          onclick="filterProjects('motorsport', this)"
+          id="f-motorsport"
+        >
+          Motorsport
+        </button>
+        <button
+          class="filter-btn"
+          onclick="filterProjects('other', this)"
+          id="f-other"
+        >
+          Other
+        </button>
+      </div>
+      <div class="portfolio-scroll" id="portfolio-scroll">
+      <div class="portfolio-grid" id="portfolio-grid">
+        <div
+          class="portfolio-item featured hero-item"
+          data-featured="true"
+          data-cat="archviz"
+          data-title-en="Overpass Renders"
+          data-title-es="Visualización Pasarela"
+          onclick="openLightbox('archviz_Overpass')"
+        >
+          <img
+            src="images/dcal_rotonda_aerial.webp"
+            alt="Overpass Renders"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center center;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Overpass Renders</div>
+            <div class="project-cat">
+              Archviz · Blender · Blender Cycles &nbsp;&middot;&nbsp;
+              <span class="img-count">6 images</span>
+            </div>
+            <div class="project-sub">
+              Overpass for cyclists and pedestrians linking Sueca and Fortaleny
+              (Valencia, Spain).
+            </div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item featured hero-item"
+          data-featured="true"
+          data-cat="motorsport"
+          data-title-en="Formula E Gen2"
+          data-title-es="Formula E Gen2"
+          onclick="openLightbox('motorsport_FE')"
+        >
+          <img
+            src="images/dcal_Formula_E_gen2_Audi-logos_top_side.webp"
+            alt="Formula E Gen2"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center center;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Heavy Machinery - Mining</div>
+            <div class="project-cat">
+              Simulation · Blender · 2011-2016 &nbsp;&middot;&nbsp;
+              <span class="img-count">6 images</span>
+            </div>
+            <div class="project-sub">Formula E model launched in 2019.</div>
+          </div>
+        </div>
+
+        <div
+          class="portfolio-item featured hero-item"
+          data-featured="true"
+          data-cat="motorsport"
+          data-title-en="Nismo GTR GT500 2018"
+          data-title-es="Nismo GTR GT500 2018"
+          onclick="openLightbox('motorsport_GTR')"
+        >
+          <img
+            src="images/dcal_nismo_04.webp"
+            alt="Nismo GTR GT500 2018"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center bottom;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Nismo GTR GT500 2018</div>
+            <div class="project-cat">
+              Motorsport · Blender · Blender Cycles &nbsp;&middot;&nbsp;
+              <span class="img-count">10 images</span>
+            </div>
+            <div class="project-sub">
+              Nismo GT-R GT500. 47k triangles including cockpit, wheels and
+              steering wheel.
+            </div>
+          </div>
+
+
+        </div>
+        <div
+          class="portfolio-item featured hero-item"
+          data-featured="true"
+          data-cat="simulation"
+          data-title-en="Simulator Scenarios"
+          data-title-es="Escenarios Simulación"
+          onclick="openLightbox('simulation_Scenarios')"
+        >
+          <img
+            src="images/dcal_scenarios_gallery.webp"
+            alt="Simulator Scenarios"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: left center;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Simulator Scenarios</div>
+            <div class="project-cat">
+              Simulation · Blender · 2020 &nbsp;&middot;&nbsp;
+              <span class="img-count">6 images</span>
+            </div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item"
+          data-cat="motorsport"
+          data-title-en="Indycar 2019"
+          data-title-es="Indycar 2019"
+          onclick="openLightbox('motorsport_indycar')"
+        >
+          <img
+            src="images/dcal_indycar_street_04.webp"
+            alt="Indycar 2019"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center bottom;
+            "
+          />
+
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Super GT500 2016</div>
+            <div class="project-cat">
+              Motorsport · Blender · 2016 &nbsp;&middot;&nbsp;
+              <span class="img-count">7 images</span>
+            </div>
+            <div class="project-sub">Super GT500 2016</div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item featured hero-item"
+          data-featured="true"
+          data-cat="archviz"
+          data-title-en="Main Street Renovation"
+          data-title-es="Renovación Calle Mayor"
+          onclick="openLightbox('archviz_MainStr')"
+        >
+          <img
+            src="images/dcal_alborache_bus_after.webp"
+            alt="Main Street Renovation"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center bottom;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Main Street Renovation</div>
+            <div class="project-cat">
+              Archviz · Before/After · Blender Cycles &nbsp;&middot;&nbsp;
+              <span class="img-count">4 images</span>
+            </div>
+            <div class="project-sub">
+              Main street renovation previsualization. Location: Alborache
+              (Valencia, Spain).
+            </div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item"
+          data-cat="archviz"
+          data-title-en="Town Square Renovation"
+          data-title-es="Renovación Calle Mayor"
+          onclick="openLightbox('archviz_TwnSqr')"
+        >
+          <img
+            src="images/dcal_otos-actuacion-01.webp"
+            alt="Main Street Renovation"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center bottom;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Main Street Renovation</div>
+            <div class="project-cat">
+              Archviz · Before/After · Blender Cycles &nbsp;&middot;&nbsp;
+              <span class="img-count">4 images</span>
+            </div>
+            <div class="project-sub">
+              Main street renovation previsualization. Location: Alborache
+              (Valencia, Spain).
+            </div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item featured"
+          data-featured="true"
+          data-cat="simulation"
+          data-title-en="Cargo Ships"
+          data-title-es="Cargo Ships"
+          onclick="openLightbox('simulation_Cargo')"
+        >
+          <img
+            src="images/dcal_cargo_gallery.webp"
+            alt="Cargo Ships"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center center;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Cargo Ships</div>
+            <div class="project-cat">
+              Simulation · Blender · 2007-2016 &nbsp;&middot;&nbsp;
+              <span class="img-count">6 images</span>
+            </div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item"
+          data-cat="archviz"
+          data-title-en="Main Road Renovation"
+          data-title-es="Renovación Carretera Principal"
+          onclick="openLightbox('archviz_MainRd')"
+        >
+          <img
+            src="images/dcal_VdA-after.webp"
+            alt="Main Street Renovation"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center bottom;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Main Street Renovation</div>
+            <div class="project-cat">
+              Archviz · Before/After · Blender Cycles &nbsp;&middot;&nbsp;
+              <span class="img-count">4 images</span>
+            </div>
+            <div class="project-sub">
+              Main road renovation previsualization. Location: Alborache
+              (Valencia, Spain).
+            </div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item"
+          data-cat="archviz"
+          data-title-en="Urban renovation"
+          data-title-es="Renovación urbana"
+          data-sub-en="Urban renovation of one street and two squares at La Pobla de Vallbona, Valencia (Spain)"
+          data-sub-es="Renovación urbana de una calle y dos plazas en La Pobla de Vallbona, Valencia (España)"
+          onclick="openLightbox('archviz_UrbanRenov')"
+        >
+          <img
+            src="images/dcal_avcolom_plaza_14_A.webp"
+            alt="Urban renovation"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center center;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Urban renovation</div>
+            <div class="project-cat">
+              Archviz · Blender · Blender Cycles &nbsp;&middot;&nbsp;
+              <span class="img-count">5 images</span>
+            </div>
+            <div class="project-sub">
+              Urban renovation of one street and two squares at La Pobla de Vallbona, Valencia (Spain)
+            </div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item"
+          data-cat="archviz"
+          data-title-en="Ring road previsualization"
+          data-title-es="Previsualización de circunvalación"
+          data-sub-en="Ring road around Elche (Spain) previsualization"
+          data-sub-es="Previsualización de la ronda de circunvalación de Elche (España)"
+          onclick="openLightbox('archviz_RingRoad')"
+        >
+          <img
+            src="images/dcal_elche_hospital__08.webp"
+            alt="Ring road previsualization"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: 65% center;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Ring road previsualization</div>
+            <div class="project-cat">
+              Archviz · Blender · Blender Cycles &nbsp;&middot;&nbsp;
+              <span class="img-count">3 images</span>
+            </div>
+            <div class="project-sub">
+              Ring road around Elche (Spain) previsualization
+            </div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item featured"
+          data-featured="true"
+          data-cat="motorsport"
+          data-title-en="Formula 2"
+          data-title-es="Formula 2"
+          onclick="openLightbox('motorsport_F2')"
+        >
+          <img
+            src="images/dcal_formula2_front.webp"
+            alt="Formula 2"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center center;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Formula 2</div>
+            <div class="project-cat">
+              Motorsport · Blender · Blender Cycles &nbsp;&middot;&nbsp;
+              <span class="img-count">5 images</span>
+            </div>
+            <div class="project-sub">
+              Formula 2 2020. 39k triangles including chassis, cockpit, wheels
+              and steering wheel.
+            </div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item"
+          data-cat="motorsport"
+          data-title-en="Super GT500 2016"
+          data-title-es="Super GT500 2016"
+          onclick="openLightbox('motorsport_SuperGT')"
+        >
+          <img
+            src="images/dcal_lexus_fastlap-lc500.webp"
+            alt="Super GT500 2016"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center bottom;
+            "
+          />          
+
+
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Formula E Gen2</div>
+            <div class="project-cat">
+              Motorsport · Blender · Blender Cycles &nbsp;&middot;&nbsp;
+              <span class="img-count">4 images</span>
+            </div>
+            <div class="project-sub">Car models for Driving simulators</div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item"
+          data-cat="motorsport"
+          data-title-en="Super Formula 2019"
+          data-title-es="Super Formula 2019"
+          onclick="openLightbox('motorsport_SF')"
+        >
+          <img
+            src="images/dcal_superformula_jmcs_render_front_4545.webp"
+            alt="Super Formula 2019"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center center;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Super Formula 2019</div>
+            <div class="project-cat">
+              Motorsport · Blender · Blender Cycles &nbsp;&middot;&nbsp;
+              <span class="img-count">6 images</span>
+            </div>
+            <div class="project-sub">
+              Super Formula 2019 model. 34k triangles including cockpit, wheels
+              and steering wheel.
+            </div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item"
+          data-cat="motorsport"
+          data-title-en="STC 2000 2019"
+          data-title-es="STC 2000 2019"
+          onclick="openLightbox('motorsport_STC')"
+        >
+          <img
+            src="images/dcal_stc2000-render-front-left-02.webp"
+            alt="STC 2000 2019"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center center;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">STC 2000 2019</div>
+            <div class="project-cat">
+              Motorsport · Blender · Blender Cycles &nbsp;&middot;&nbsp;
+              <span class="img-count">6 images</span>
+            </div>
+            <div class="project-sub">
+              STC 2000 Toyota 2019 model. 32k triangles including cockpit,
+              wheels and steering wheel.
+            </div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item"
+          data-cat="simulation"
+          data-title-en="Heavy Machinery - Mining"
+          data-title-es="Maquinaria Pesada - Minería"
+          onclick="openLightbox('simulation_HeavyMachinery')"
+        >
+          <img
+            src="images/CAT_994D02.webp"
+            alt="Heavy Machinery"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center center;
+            "
+          />
+
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Heavy Machinery - Harbour and Logistics</div>
+            <div class="project-cat">
+              Simulation · Blender · 2011-2016 &nbsp;&middot;&nbsp;
+              <span class="img-count">6 images</span>
+            </div>
+            <div class="project-sub">Heavy Machinery for Mining Simulators.</div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item"
+          data-cat="simulation"
+          data-title-en="Heavy Machinery - Harbour and Logistics"
+          data-title-es="Maquinaria Pesada - Puerto y Logística"
+          onclick="openLightbox('simulation_HeavyMachineryHarbour')"
+        >
+          <img
+            src="images/dcal_gallery_machinery.webp"
+            alt="Heavy Machinery Harbour"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center center;
+            "
+          />
+          
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Car Driving Simulator</div>
+            <div class="project-cat">
+              Simulation · Blender · 2007-2010 &nbsp;&middot;&nbsp;
+              <span class="img-count">7 images</span>
+            </div>
+            <div class="project-sub">Several Heavy Machinery Models for Harbour and Logistics simulators.</div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item"
+          data-cat="simulation"
+          data-title-en="Car Driving Simulator"
+          data-title-es="Simulador de conducción"
+          onclick="openLightbox('simulation_Car')"
+        >
+          <img
+            src="images/bmw_x5_front_back.webp"
+            alt="Car Driving Simulator"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center bottom;
+            "
+          />
+
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Indycar 2019</div>
+            <div class="project-cat">
+              Motorsport · Blender · 2019 &nbsp;&middot;&nbsp;
+              <span class="img-count">7 images</span>
+            </div>
+            <div class="project-sub">Indycar 2019</div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item"
+          data-cat="simulation"
+          data-title-en="Road bike"
+          data-title-es="Road bike"
+          onclick="openLightbox('simulation_RoadBike')"
+        >
+          <img
+            src="images/dcal_road_bike_02.webp"
+            alt="Road bike"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center center;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Road bike</div>
+            <div class="project-cat">
+              Simulation &nbsp;&middot;&nbsp;
+              <span class="img-count">2 images</span>
+            </div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item"
+          data-cat="motorsport"
+          data-title-en="NASCAR 2019"
+          data-title-es="NASCAR 2019"
+          onclick="openLightbox('motorsport_NSC')"
+        >
+          <img
+            src="images/dcal_nascar_front.webp"
+            alt="NASCAR 2019"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center center;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">NASCAR 2019</div>
+            <div class="project-cat">
+              Motorsport · Blender · Blender Cycles &nbsp;&middot;&nbsp;
+              <span class="img-count">5 images</span>
+            </div>
+            <div class="project-sub">
+              Chevrolet Camaro ZL1 2018 from NASCAR.
+            </div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item"
+          data-cat="motorsport"
+          data-title-en="StockCar Brasil 2018"
+          data-title-es="StockCar Brasil 2018"
+          onclick="openLightbox('motorsport_StockCar')"
+        >
+          <img
+            src="images/dcal_stock_car_render_01.webp"
+            alt="StockCar Brasil 2018"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center bottom;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">StockCar Brasil 2018</div>
+            <div class="project-cat">
+              Motorsport · Blender · Blender Cycles &nbsp;&middot;&nbsp;
+              <span class="img-count">10 images</span>
+            </div>
+            <div class="project-sub">
+              Stock car 2017-2019 3D model for StockCar Brazilian Championship.
+            </div>
+          </div>
+        </div>        
+        <div
+          class="portfolio-item"
+          data-cat="other"
+          data-title-en="Sculpt"
+          data-title-es="Sculpt"
+          onclick="openLightbox('other_Sculpt')"
+        >
+          <img
+            src="images/dcal_sculpt_shrek.webp"
+            alt="Sculpt"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center center;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Sculpt</div>
+            <div class="project-cat">
+              Other · ZBrush &nbsp;&middot;&nbsp;
+              <span class="img-count">3 images</span>
+            </div>
+          </div>
+        </div>
+        <div
+          class="portfolio-item"
+          data-cat="other"
+          data-title-en="Gunnimals - Mobile Game"
+          data-title-es="Gunnimals - Mobile Game"
+          onclick="openLightbox('other_Gunnimals')"
+        >
+          <img
+            src="images/dcal_gunnimals_03.webp"
+            alt="Gunnimals - Mobile Game"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              object-position: center center;
+            "
+          />
+          <div class="portfolio-overlay">
+            <div class="project-title pj-title">Gunnimals - Mobile Game</div>
+            <div class="project-cat">
+              Other &nbsp;&middot;&nbsp;
+              <span class="img-count">7 images</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="portfolio-arrow portfolio-arrow-left" id="portfolio-arrow-left" onclick="scrollPortfolio(-1)" aria-label="Scroll left">
+        <span class="portfolio-arrow-icon">&lsaquo;</span>
+      </button>
+      <button class="portfolio-arrow portfolio-arrow-right" id="portfolio-arrow-right" onclick="scrollPortfolio(1)" aria-label="Scroll right">
+        <span class="portfolio-arrow-icon">&rsaquo;</span>
+      </button>
+      <div class="portfolio-fade portfolio-fade-left" id="portfolio-fade-left" aria-hidden="true"></div>
+      <div class="portfolio-fade portfolio-fade-right" id="portfolio-fade-right" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section id="about">
+      <div class="section-header reveal">
+        <span class="section-label" id="about-label">About</span>
+        <div class="section-rule"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <h2 class="section-title" id="about-title">
+            19 years making images that speak.
+          </h2>
+          <p id="about-p1">
+            I&#8217;m <strong>Daniel Cal</strong>, a 3D artist based in Valencia,
+            Spain. Since 2007 I&#8217;ve been turning ideas, blueprints and
+            sketches into images that communicate, convince and make projects work.
+          </p>
+          <p id="about-p2">
+            My speciality is <strong>architectural visualisation</strong> and
+            <strong>vehicle, environment and props</strong> modeling for simulators, though I&#8217;ve worked on
+            comissioned interior design, product and animation projects for clients across
+            Spain.
+          </p>
+          <p id="about-p3">
+            The last 10 years I&#8217;ve worked as a freelancer, giving me a
+            complete project vision: from briefing to delivery. I&#8217;m now
+            looking to join a <strong>stable team</strong> where I can keep
+            growing.
+          </p>
+          <div class="about-card about-card-skills">
+            <div class="about-card-title" id="about-skills">Skills</div>
+            <div class="skills-list">
+              <div class="skill-item">
+                <div class="skill-name" id="sk1">Modelling</div>
+                <div class="skill-detail">
+                  <span class="tool"><span class="tool-badge" style="--tb:#EA7600"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg></span>Blender</span>
+                  <span class="tool"><span class="tool-badge tool-badge-img"><img src="assets/logos/3dsmax.png" alt="3DS Max"></span>3DS Max</span>
+                  <span class="tool"><span class="tool-badge tool-badge-img"><img src="assets/logos/zbrush.png" alt="ZBrush"></span>ZBrush</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">Materials</div>
+                <div class="skill-detail">
+                  <span class="tool"><span class="tool-badge tool-badge-img"><img src="assets/logos/adobe-substance.png" alt="Adobe Substance"></span>Adobe Substance</span>
+                  <span class="tool"><span class="tool-badge" style="--tb:#EA7600"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg></span>Blender Shading Nodes</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name" id="sk4">Real-time</div>
+                <div class="skill-detail">
+                  <span class="tool"><span class="tool-badge" style="--tb:#0E1128"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 0a12 12 0 1012 12A12 12 0 0012 0zm0 23.52A11.52 11.52 0 1123.52 12 11.52 11.52 0 0112 23.52zm7.13-9.791c-.206.997-1.126 3.557-4.06 4.942l-1.179-1.325-1.988 2a7.338 7.338 0 01-5.804-2.978 2.859 2.859 0 00.65.123c.326.006.678-.114.678-.66v-5.394a.89.89 0 00-1.116-.89c-.92.212-1.656 2.509-1.656 2.509a7.304 7.304 0 012.528-5.597 7.408 7.408 0 013.73-1.721c-1.006.573-1.57 1.507-1.57 2.29 0 1.262.76 1.109.984.923v7.28a1.157 1.157 0 00.148.256 1.075 1.075 0 00.88.445c.76 0 1.747-.868 1.747-.868V9.172c0-.6-.452-1.324-.905-1.572 0 0 .838-.149 1.484.346a5.537 5.537 0 01.387-.425c1.508-1.48 2.929-1.902 4.112-2.112 0 0-2.151 1.69-2.151 3.96 0 1.687.043 5.801.043 5.801.799.771 1.986-.342 3.059-1.441Z"/></svg></span>Unreal Engine</span>
+                  <span class="tool"><span class="tool-badge" style="--tb:#EA7600"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg></span>Blender EEVEE</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-name">Texturing</div>
+                <div class="skill-detail">
+                  <span class="tool"><span class="tool-badge tool-badge-img"><img src="assets/logos/affinity.png" alt="Affinity"></span>Affinity Suite</span>
+                  <span class="tool"><span class="tool-badge tool-badge-img"><img src="assets/logos/adobe.png" alt="Adobe"></span>Adobe Suite</span>
+                  <span class="tool"><span class="tool-badge tool-badge-img"><img src="assets/logos/adobe-substance.png" alt="Adobe Substance"></span>Adobe Substance</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual reveal">
+          <div class="about-card">
+            <div class="about-card-title" id="about-timeline">Career</div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div>
+                <div class="timeline-head">
+                  <div class="timeline-year">2026</div>
+                  <div class="timeline-role" id="tl0-role">
+                    Turnaround Coordinator
+                  </div>
+                </div>
+                <div class="timeline-company" id="tl0-co">
+                  Manises Airport (Valencia)
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div>
+                <div class="timeline-head">
+                  <div class="timeline-year">2015 &ndash; 2026</div>
+                  <div class="timeline-role" id="tl1-role">
+                    Freelance 3D Artist
+                  </div>
+                </div>
+                <div class="timeline-company" id="tl1-co">
+                  Self-employed &middot; Remote and hybrid work
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div>
+                <div class="timeline-head">
+                  <div class="timeline-year">2011 &ndash; 2015</div>
+                  <div class="timeline-role" id="tl2-role">
+                    3D Artist
+                  </div>
+                </div>
+                <div class="timeline-company" id="tl2-co">
+                  Simulation and Modeling Lab (LSYM) &middot; Universitat de València
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div>
+                <div class="timeline-head">
+                  <div class="timeline-year">2007 &ndash; 2010</div>
+                  <div class="timeline-role" id="tl3-role">3D Generalist</div>
+                </div>
+                <div class="timeline-company" id="tl3-co">
+                  Automobile Laboratory (LaUPV) &middot; Universitat Politécnica de València
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div>
+                <div class="timeline-head">
+                  <div class="timeline-year">2006 &ndash; 2007</div>
+                  <div class="timeline-role" id="tl5-role">
+                    Localization Department
+                  </div>
+                </div>
+                <div class="timeline-company" id="tl5-co">
+                  Nintendo of Europe &middot; Frankfurt am Main
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="about-card about-card-education">
+            <div class="about-card-title" id="about-education">Education</div>
+            <div class="timeline-item">
+              <div class="timeline-dot" style="background: var(--border)"></div>
+              <div>
+                <div class="timeline-head">
+                  <div class="timeline-year" id="tl4-year">2009 &ndash; 2011</div>
+                  <div class="timeline-role" id="tl4-role">
+                    Master in Engineering Design
+                  </div>
+                </div>
+                <div class="timeline-company" id="tl4-co">
+                  Universitat Politécnica de València
+                </div>
+              </div>
+              <div class="timeline-item">
+              <div class="timeline-dot" style="background: var(--border)"></div>
+              <div>
+                <div class="timeline-head">
+                  <div class="timeline-year" id="tl4-year">2002 &ndash; 2006</div>
+                  <div class="timeline-role" id="tl4-role">
+                    Degree in Industrial Design
+                  </div>
+                </div>
+                <div class="timeline-company" id="tl4-co">
+                  Universitat Politécnica de València
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="process">
+      <div class="section-header reveal">
+        <span class="section-label" id="process-label">Process</span>
+        <div class="section-rule"></div>
+      </div>
+      <h2 class="section-title reveal" id="process-title">How I work</h2>
+      <div class="process-steps reveal">
+        <div class="process-step">
+          <div class="step-num">01 Briefing</div>
+
+          <div class="step-desc" id="s1d">
+            Plans, references, intended use and deadlines. I ask early about
+            the format (still, animation, real-time) to shape every decision
+            that follows.
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">02 Modeling</div>
+
+          <div class="step-desc" id="s2d">
+            Project planning and internal due dates to keep up with the client's delivery.
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">03 Surfacing</div>
+
+          <div class="step-desc" id="s3d">
+            <strong>Blender Cycles</strong> for lighting in photorealistic stills.
+            <strong>EEVEE</strong> or <strong>Unreal Engine</strong> when
+            real-time output is needed. Materials authored in
+            <strong>Substance Suite</strong> or Blender nodes.
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">04 Delivery</div>
+
+          <div class="step-desc" id="s4d">
+            Client review round included. Final files in the agreed formats and resolutions,
+            with source files on request.
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="section-header reveal">
+        <span class="section-label" id="contact-label">Contact</span>
+        <div
+          class="section-rule"
+          style="background: rgba(255, 255, 255, 0.1)"
+        ></div>
+      </div>
+      <h2 class="section-title reveal" id="contact-title">
+        Let&#8217;s talk about your project
+      </h2>
+      <p class="contact-intro reveal" id="contact-intro">
+        Do you have an archviz, simulation or motorsport project that needs to
+        come to life? I&#8217;m available for new projects and open to joining a
+        team.
+      </p>
+      <form
+        class="contact-form reveal"
+        id="contact-form"
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <input type="hidden" name="bot-field" />
+        <div class="form-group">
+          <label class="form-label" id="fl-name">Name</label>
+          <input
+            class="form-input"
+            type="text"
+            name="name"
+            required
+            id="fi-name"
+            placeholder="Your name"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input
+            class="form-input"
+            type="email"
+            name="email"
+            required
+            placeholder="your@email.com"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label" id="fl-project">Project</label>
+          <textarea
+            class="form-input"
+            name="message"
+            rows="4"
+            required
+            id="fi-project"
+            placeholder="Tell me about your project..."
+          ></textarea>
+        </div>
+        <button class="form-submit" type="submit" id="form-submit">
+          Send message &rarr;
+        </button>
+      </form>
+    </section>
+    <footer>
+      <span class="footer-logo">
+        <img src="images/DC_icon_white_III.webp" alt="" class="logo-icon" />
+        Daniel Cal
+      </span>
+      <span class="footer-copy" id="footer-copy"
+        >&copy; 2026 Daniel Cal &mdash; 3D Generalist</span
+      >
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div
+      id="lightbox"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        height: 100dvh;
+        z-index: 1000;
+        background: rgba(0, 0, 0, 0.97);
+      "
+      onclick="closeLightboxIfBg(event)"
+    >
+      <!-- Full-bleed stage: image occupies the entire viewport, everything else floats on top of it -->
+      <div style="
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      ">
+        <img
+          id="lb-img"
+          src=""
+          alt=""
+          style="
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: opacity 0.25s;
+            opacity: 0;
+          "
+        />
+        <!-- Second layer used to cross-fade between images: we load the
+             incoming photo here while the outgoing one stays visible on the
+             other layer, then swap opacities. This avoids a Safari/iOS bug
+             where reassigning .src on an already-visible <img> can leave the
+             previous image "stuck" on screen behind the new one. -->
+        <img
+          id="lb-img-b"
+          src=""
+          alt=""
+          style="
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: opacity 0.25s;
+            opacity: 0;
+          "
+        />
+
+        <!-- Title + counter: small floating pill, centered above the image -->
+        <div
+          id="lb-title"
+          style="
+            position: absolute;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: var(--fs-display-sm);
+            letter-spacing: 0.08em;
+            color: #fff;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 60vw;
+            text-align: center;
+            pointer-events: none;
+          "
+        ></div>
+
+        <!-- Close button: floating, top-right, over the image -->
+        <button
+          onclick="closeLightbox()"
+          style="
+            position: absolute;
+            top: 0.7rem;
+            right: 0.8rem;
+            z-index: 5;
+            background: rgba(0, 0, 0, 0.35);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            color: #fff;
+            font-size: var(--fs-icon-lg);
+            cursor: pointer;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.85;
+            transition: opacity 0.2s, background 0.2s;
+          "
+          onmouseover="this.style.opacity = 1; this.style.background = 'rgba(0,0,0,.55)'"
+          onmouseout="this.style.opacity = 0.85; this.style.background = 'rgba(0,0,0,.35)'"
+        >
+          &times;
+        </button>
+
+        <!-- Subtitle overlay: top edge of the image, fades 3s after each image change -->
+        <div
+          id="lb-subtitle-overlay"
+          style="
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: none;
+            padding: 3.2rem 4.5rem 2.8rem;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0%, transparent 100%);
+            text-align: center;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 3;
+          "
+        >
+          <span
+            id="lb-subtitle-text"
+            style="
+              font-family: 'DM Sans', sans-serif;
+              font-size: var(--fs-sm);
+              letter-spacing: 0.03em;
+              color: rgba(255, 255, 255, 0.9);
+              line-height: 1.5;
+            "
+          ></span>
+        </div>
+
+        <!-- Caption overlay: bottom edge of the image, just above the thumbnail strip, fades 3s after each image change -->
+        <div
+          id="lb-cap-overlay"
+          style="
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: none;
+            padding: 2.8rem 4.5rem calc(88px + 1.4rem);
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 100%);
+            text-align: center;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 3;
+          "
+        >
+          <span
+            id="lb-cap-text"
+            style="
+              font-family: 'DM Sans', sans-serif;
+              font-size: var(--fs-xs);
+              letter-spacing: 0.15em;
+              text-transform: uppercase;
+              color: rgba(255, 255, 255, 0.9);
+            "
+          ></span>
+        </div>
+
+        <!-- Arrow left: floating over the image, true edge of the screen -->
+        <button
+          onclick="lbNav(-1)"
+          id="lb-prev"
+          style="
+            position: absolute;
+            left: 0.6rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(2px);
+            color: #fff;
+            font-size: var(--fs-icon-lg);
+            width: 48px;
+            height: 48px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            border-radius: 2px;
+            z-index: 4;
+          "
+          onmouseover="this.style.background = 'rgba(255,255,255,.22)'"
+          onmouseout="this.style.background = 'rgba(255,255,255,.1)'"
+        >
+          &lsaquo;
+        </button>
+
+        <!-- Arrow right: floating over the image, true edge of the screen -->
+        <button
+          onclick="lbNav(1)"
+          id="lb-next"
+          style="
+            position: absolute;
+            right: 0.6rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(2px);
+            color: #fff;
+            font-size: var(--fs-icon-lg);
+            width: 48px;
+            height: 48px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            border-radius: 2px;
+            z-index: 4;
+          "
+          onmouseover="this.style.background = 'rgba(255,255,255,.22)'"
+          onmouseout="this.style.background = 'rgba(255,255,255,.1)'"
+        >
+          &rsaquo;
+        </button>
+
+        <!-- Thumbnails: floating strip at the very bottom, over the image -->
+        <div
+          id="lb-thumbs"
+          style="
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 4;
+            display: flex;
+            gap: 8px;
+            padding: 0.5rem 1.2rem 0.7rem;
+            overflow-x: auto;
+            align-items: center;
+            height: 88px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, transparent 100%);
+          "
+        ></div>
+      </div>
+    </div>
+    <script src="scripts/lang.js"></script>
+    <script src="scripts/lightbox.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        filterProjects('selection', null);
+      });
+    </script>
+  </body>
+</html>
