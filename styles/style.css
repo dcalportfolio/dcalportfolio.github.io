@@ -1,4 +1,10 @@
 :root {
+  /* Centered layout: on screens wider than --page-max the content stays in a
+     centered column; --outer is the extra side margin that creates it (0 on
+     smaller screens, so nothing changes there). Change 1600px to taste. */
+  --page-max: 1600px;
+  --outer: max(0px, calc((100vw - var(--page-max)) / 2));
+
   --bg: #CECECE;
   --surface: #C2C2C2;
   --ink: #1A1A1A;
@@ -55,7 +61,6 @@ body {
 .pr-kicker,
 .pr-btn,
 .pr-count,
-.hero-cta,
 .form-submit,
 .hero-title-subtle,
 .stat-label,
@@ -77,7 +82,7 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.2rem 3rem;
+  padding: 1.2rem calc(3rem + var(--outer));
   background: rgba(26, 26, 26, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08)
@@ -157,7 +162,7 @@ nav {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 6rem 3rem 2.2rem;
+  padding: 6rem calc(3rem + var(--outer)) 2.2rem;
   position: relative;
   overflow: hidden
 }
@@ -188,15 +193,13 @@ nav {
   line-height: .95;
   letter-spacing: .04em;
   color: #F4f4f4;
-  text-shadow: 0 2px 18px rgba(26, 26, 26, .45);
   margin-bottom: .6rem;
   opacity: 0;
   animation: fadeUp .8s .35s forwards
 }
 
 .hero-title span {
-  color: var(--accent);
-  text-shadow: 0 0 16px rgba(206, 206, 206, .55)
+  color: var(--accent)
 }
 
 .hero-title-subtle {
@@ -220,22 +223,24 @@ nav {
   animation: fadeUp .8s .5s forwards
 }
 
-.hero-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: .6rem;
-  padding: .85rem 2rem;
-  background: var(--accent);
-  color: #fff;
-  text-decoration: none;
-  transition: background .2s, transform .2s;
-  opacity: 0;
-  animation: fadeUp .8s .65s forwards
+.work-filters {
+  display: flex;
+  gap: .4rem;
+  flex-shrink: 0
 }
 
-.hero-cta:hover {
-  background: var(--ink);
-  transform: translateY(-1px)
+.work-filter {
+  white-space: nowrap
+}
+
+.work-filter.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff
+}
+
+.pr-row.is-filtered-out {
+  display: none
 }
 
 .hero-stats {
@@ -246,6 +251,16 @@ nav {
   margin: .8rem 0 1.2rem;
   opacity: 0;
   animation: fadeIn 1s .9s forwards
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: .7rem
+}
+
+.stat .section-label {
+  line-height: 1.2
 }
 
 .stat-num {
@@ -262,7 +277,7 @@ nav {
 }
 
 section {
-  padding: 3.5rem 3rem
+  padding: 3.5rem calc(3rem + var(--outer))
 }
 
 .section-header {
@@ -301,7 +316,7 @@ section {
 }
 
 #portfolio .section-header {
-  padding: 0 3rem
+  padding: 0 calc(3rem + var(--outer))
 }
 
 .project-list {
@@ -313,7 +328,7 @@ section {
   grid-template-columns: clamp(220px, 20vw, 290px) minmax(0, 1fr);
   gap: 1.8rem;
   align-items: center;
-  padding: .8rem 0;
+  padding: .8rem var(--outer);
   border-bottom: 1px solid var(--border)
 }
 
@@ -378,6 +393,11 @@ section {
   color: var(--ink-mid);
   line-height: 1.6;
   max-width: 78ch
+}
+
+.pr-text strong {
+  color: var(--ink);
+  font-weight: 600
 }
 
 .pr-tags {
@@ -715,7 +735,7 @@ section {
 footer {
   background: var(--ink);
   border-top: 1px solid rgba(255, 255, 255, .06);
-  padding: 1.5rem 3rem;
+  padding: 1.5rem calc(3rem + var(--outer));
   display: flex;
   justify-content: space-between;
   align-items: center
@@ -798,6 +818,27 @@ footer {
 
   .stat-num {
     font-size: 1.7rem
+  }
+
+  .stat {
+    gap: .5rem
+  }
+
+  .stat .section-label {
+    letter-spacing: .08em
+  }
+
+  #portfolio .section-header {
+    gap: .8rem
+  }
+
+  .work-filters {
+    gap: .3rem
+  }
+
+  .work-filter {
+    padding: .3rem .55rem;
+    letter-spacing: .08em
   }
 
   .pr-row {

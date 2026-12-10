@@ -43,74 +43,65 @@
           Archviz + <span style="white-space: nowrap">Real-Time</span> 3D Artist</span>
         </h1>
         <div class="hero-stats">
-          <div>
+          <div class="stat">
             <div class="stat-num">20</div>
-            <div class="section-label" id="stat1">Years of experience</div>
+            <div class="section-label" id="stat1">Years of<br />experience</div>
           </div>
-          <div>
+          <div class="stat">
             <div class="stat-num">+200</div>
-            <div class="section-label" id="stat2">Completed projects</div>
+            <div class="section-label" id="stat2">Completed<br />projects</div>
           </div>
-          
-        </div>
-        <a href="#portfolio" class="hero-cta" id="hero-cta"
-          >View portfolio &rarr;</a
-        >
-      </div>
+        </div>      </div>
       <div class="hero-dots" id="hero-dots"></div>
     </section>
     <section id="portfolio">
       <div class="section-header reveal">
         <span class="section-label" id="portfolio-label">Work</span>
+        <div class="work-filters" role="group" aria-label="Filter projects">
+          <button type="button" class="pr-btn work-filter active" data-filter="all" aria-pressed="true" onclick="filterProjects('all')" data-i18n="flt-all">All</button>
+          <button type="button" class="pr-btn work-filter" data-filter="archviz" aria-pressed="false" onclick="filterProjects('archviz')">Archviz</button>
+          <button type="button" class="pr-btn work-filter" data-filter="realtime" aria-pressed="false" onclick="filterProjects('realtime')">Real-Time</button>
+        </div>
         <div class="section-rule"></div>
       </div>
       <div class="project-list">
-        <article class="pr-row reveal">
+        <article class="pr-row reveal" data-cat="archviz">
           <button type="button" class="pr-media" onclick="openLightbox('archviz_Overpass')" aria-label="A cycle and pedestrian overpass, seen before it exists">
             <img src="images/dcal_rotonda_aerial.webp" alt="" loading="lazy" style="object-position: center center" />
             <span class="pr-count" data-i18n="pr1-n">6 images + video</span>
           </button>
           <div class="pr-body">
-            <div class="pr-kicker" data-i18n="pr1-k">Archviz · Diputación de Valencia</div>
+            <div class="pr-kicker" data-i18n="pr1-k">Archviz · Diputación de Valencia · 2023</div>
             <h3 class="pr-headline" data-i18n="pr1-h">A cycle and pedestrian overpass, seen before it exists</h3>
-            <p class="pr-text" data-i18n="pr1-t">Linking Sueca and Fortaleny. Good photo viewpoints were hard to find, so I combined the plans with terrain elevation data to place the 3D model in a faithful setting, then delivered day and night aerials, highway views, a bridge walkthrough and a video.</p>
+            <p class="pr-text" data-i18n="pr1-t"><strong>Challenge:</strong> for most of the agreed views of the link between Sueca and Fortaleny, taking photographs was difficult or impossible.<br><strong>Solution:</strong> I recreated the whole area in 3D to produce pure renders.</p>
             <p class="pr-tags" data-i18n="pr1-g">Blender Cycles · Terrain elevation data · Video</p>
-            <div class="pr-links">
-            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_Overpass')" data-i18n="pr-view">View gallery →</button>
-            </div>
           </div>
         </article>
-        <article class="pr-row reveal">
+        <article class="pr-row reveal" data-cat="archviz">
           <button type="button" class="pr-media" onclick="openLightbox('archviz_MainStr')" aria-label="A street redesign you can judge before it is built">
             <img src="images/dcal_alborache_bus_after.webp" alt="" loading="lazy" style="object-position: center bottom" />
             <span class="pr-count" data-i18n="pr2-n">4 comparisons</span>
           </button>
           <div class="pr-body">
-            <div class="pr-kicker" data-i18n="pr2-k">Archviz · Before / After · Alborache</div>
+            <div class="pr-kicker" data-i18n="pr2-k">Archviz · Diputación de Valencia · 2025</div>
             <h3 class="pr-headline" data-i18n="pr2-h">A street redesign you can judge before it is built</h3>
-            <p class="pr-text" data-i18n="pr2-t">One-way traffic, continuous roadway and pavement, bollards, tactile paving and a new loading zone. I rebuilt the area as a 3D scene and projected the new design onto it, which kept the lighting realistic, and presented each key spot as an interactive before/after.</p>
+            <p class="pr-text" data-i18n="pr2-t"><strong>Challenge:</strong> in Alborache, two of the renders had no room for their photographs. The bus stop needed a very wide angle, and Plaza de la Iglesia was too enclosed between streets to be shot in a single photo.<br><strong>Solution:</strong> one horizontal and one vertical panorama. Since a panoramic lens could not be simulated, I had to adapt the scene.</p>
             <p class="pr-tags" data-i18n="pr2-g">Blender Cycles · 3D scene of the existing street · Before/After sliders</p>
-            <div class="pr-links">
-            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_MainStr')" data-i18n="pr-view">View gallery →</button>
-            </div>
           </div>
         </article>
-        <article class="pr-row reveal">
+        <article class="pr-row reveal" data-cat="archviz">
           <button type="button" class="pr-media" onclick="openLightbox('archviz_UrbanRenov')" aria-label="From plans alone to a street and two squares you can picture">
             <img src="images/dcal_avcolom_plaza_14_A.webp" alt="" loading="lazy" style="object-position: center center" />
             <span class="pr-count" data-i18n="pr3-n">5 images</span>
           </button>
           <div class="pr-body">
-            <div class="pr-kicker" data-i18n="pr3-k">Archviz · La Pobla de Vallbona</div>
+            <div class="pr-kicker" data-i18n="pr3-k">Archviz · La Pobla de Vallbona City Council · 2026</div>
             <h3 class="pr-headline" data-i18n="pr3-h">From plans alone to a street and two squares you can picture</h3>
-            <p class="pr-text" data-i18n="pr3-t">I only received the plans, so I scanned the surfaces on site as the base for the 3D geometry. The avenue views are renders integrated into real photographs, and two landmark buildings were modelled from the scans for two further renders.</p>
+            <p class="pr-text" data-i18n="pr3-t"><strong>Challenge:</strong> the redesigned squares were obstructed by the works that had torn up the whole avenue. In addition, one square had palm trees and street lamps that were due to be removed, and that prevented taking samples of the buildings enclosing the square.<br><strong>Solution:</strong> starting from scanned data, I recreated both squares in 3D.</p>
             <p class="pr-tags" data-i18n="pr3-g">Blender Cycles · On-site scanning · Photo integration</p>
-            <div class="pr-links">
-            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_UrbanRenov')" data-i18n="pr-view">View gallery →</button>
-            </div>
           </div>
         </article>
-        <article class="pr-row reveal">
+        <article class="pr-row reveal" data-cat="realtime">
           <button type="button" class="pr-media" onclick="openLightbox('motorsport_FE')" aria-label="Race cars lean enough for real-time driver training">
             <img src="images/dcal_Formula_E_gen2_Audi-logos_top_side.webp" alt="" loading="lazy" style="object-position: center center" />
             <span class="pr-count" data-i18n="pr7-n">9 galleries</span>
@@ -133,7 +124,7 @@
             </div>
           </div>
         </article>
-        <article class="pr-row reveal">
+        <article class="pr-row reveal" data-cat="realtime">
           <button type="button" class="pr-media" onclick="openLightbox('simulation_Cargo')" aria-label="Ships and port machinery to practise on before the real thing">
             <img src="images/dcal_cargo_gallery.webp" alt="" loading="lazy" style="object-position: center center" />
             <span class="pr-count" data-i18n="pr8-n">3 galleries</span>
@@ -150,7 +141,7 @@
             </div>
           </div>
         </article>
-        <article class="pr-row reveal">
+        <article class="pr-row reveal" data-cat="realtime">
           <button type="button" class="pr-media" onclick="openLightbox('simulation_HeavyMachinery')" aria-label="Heavy mining machines and an open-pit mine for operator training">
             <img src="images/CAT_994D02.webp" alt="" loading="lazy" style="object-position: center center" />
             <span class="pr-count" data-i18n="pr9-n">2 galleries</span>
@@ -166,7 +157,7 @@
             </div>
           </div>
         </article>
-        <article class="pr-row reveal">
+        <article class="pr-row reveal" data-cat="realtime">
           <button type="button" class="pr-media" onclick="openLightbox('simulation_Car')" aria-label="Road cars built to run smoothly in a driving simulator">
             <img src="images/bmw_x5_front_back.webp" alt="" loading="lazy" style="object-position: center bottom" />
             <span class="pr-count" data-i18n="pr10-n">7 images</span>
@@ -183,7 +174,7 @@
           </div>
         </article>        
         <!-- Hidden for now: remove the "hidden" attribute to show a project again -->
-        <article class="pr-row reveal" hidden>
+        <article class="pr-row reveal" data-cat="archviz" hidden>
           <button type="button" class="pr-media" onclick="openLightbox('archviz_TwnSqr')" aria-label="Two design options for a town square, compared with today&#8217;s">
             <img src="images/dcal_otos-actuacion-01.webp" alt="" loading="lazy" style="object-position: center bottom" />
             <span class="pr-count" data-i18n="pr4-n">2 comparisons</span>
@@ -193,12 +184,9 @@
             <h3 class="pr-headline" data-i18n="pr4-h">Two design options for a town square, compared with today&#8217;s</h3>
             <p class="pr-text" data-i18n="pr4-t">Both proposals for the square in Otos are shown from the same viewpoint as the existing square, so the difference between the options is immediate.</p>
             <p class="pr-tags" data-i18n="pr4-g">Blender Cycles · Before/After sliders</p>
-            <div class="pr-links">
-            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_TwnSqr')" data-i18n="pr-view">View gallery →</button>
-            </div>
           </div>
         </article>
-        <article class="pr-row reveal" hidden>
+        <article class="pr-row reveal" data-cat="archviz" hidden>
           <button type="button" class="pr-media" onclick="openLightbox('archviz_MainRd')" aria-label="A main road renovation, shown before and after">
             <img src="images/dcal_VdA-after.webp" alt="" loading="lazy" style="object-position: center bottom" />
             <span class="pr-count" data-i18n="pr5-n">Before / After</span>
@@ -208,12 +196,9 @@
             <h3 class="pr-headline" data-i18n="pr5-h">A main road renovation, shown before and after</h3>
             <p class="pr-text" data-i18n="pr5-t">Previsualisation of the main road renovation in Villar del Arzobispo, presented as an interactive comparison between the current road and the proposal.</p>
             <p class="pr-tags" data-i18n="pr5-g">Blender Cycles · Before/After slider</p>
-            <div class="pr-links">
-            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_MainRd')" data-i18n="pr-view">View gallery →</button>
-            </div>
           </div>
         </article>
-        <article class="pr-row reveal" hidden>
+        <article class="pr-row reveal" data-cat="archviz" hidden>
           <button type="button" class="pr-media" onclick="openLightbox('archviz_RingRoad')" aria-label="Previsualising the second phase of Elche&#8217;s southern ring road">
             <img src="images/dcal_elche_hospital__08.webp" alt="" loading="lazy" style="object-position: 65% center" />
             <span class="pr-count" data-i18n="pr6-n">3 images</span>
@@ -223,13 +208,10 @@
             <h3 class="pr-headline" data-i18n="pr6-h">Previsualising the second phase of Elche&#8217;s southern ring road</h3>
             <p class="pr-text" data-i18n="pr6-t">Aerial and road-level views of the new ring road across the hospital area, the golf area and a roundabout approach.</p>
             <p class="pr-tags" data-i18n="pr6-g">Blender Cycles · Aerial and road-level views</p>
-            <div class="pr-links">
-            <button type="button" class="pr-btn pr-btn-primary" onclick="openLightbox('archviz_RingRoad')" data-i18n="pr-view">View gallery →</button>
-            </div>
           </div>
         </article>
 
-        <article class="pr-row reveal" hidden>
+        <article class="pr-row reveal" data-cat="other" hidden>
           <button type="button" class="pr-media" onclick="openLightbox('other_Gunnimals')" aria-label="Range beyond archviz and simulation">
             <img src="images/dcal_gunnimals_03.webp" alt="" loading="lazy" style="object-position: center center" />
             <span class="pr-count" data-i18n="pr11-n">3 galleries</span>

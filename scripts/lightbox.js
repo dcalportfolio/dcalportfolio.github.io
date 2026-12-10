@@ -8,6 +8,16 @@ const SPLAT_THUMB =
       'font-size="32" font-weight="700" fill="#C4793A">3D</text></svg>'
   );
 
+// YouTube helpers: video id from a youtu.be / watch?v= / embed URL, and its thumbnail
+function ytId(url) {
+  const m = String(url || "").match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+function ytThumb(url) {
+  const id = ytId(url);
+  return id ? "https://img.youtube.com/vi/" + id + "/mqdefault.jpg" : "";
+}
+
 const PROJECTS = {
   archviz_Overpass: {
     titleEn: "Overpass Renders",
@@ -161,6 +171,8 @@ const PROJECTS = {
       { src: "images/dcal_scenarios_nieve000.webp", cap: "Mine quarry snowed" },
       { src: "images/dcal_scenarios_nieve001.webp", cap: "Mine quarry snowed" },
       { src: "images/dcal_scenarios_nieve004.webp", cap: "Mine quarry snowed" },
+      { video: "https://youtu.be/XpLSY3bVxww", cap: "Mine tunnels environment" },  
+      { video: "https://youtu.be/ZX3T2JahnXE", cap: "Open air quarry environment" },  
 
     ],
   }, 
@@ -473,6 +485,8 @@ function openLightbox(projectId) {
 
 function closeLightbox() {
   destroySplat();
+  const vEl = document.getElementById("lb-vimeo");
+  if (vEl) vEl.innerHTML = ""; // stops the video
   document.getElementById("lightbox").style.display = "none";
   document.body.style.overflow = "";
   clearTimeout(lbFadeTimer);
@@ -691,10 +705,17 @@ if (img.video) {
     display:block;width:min(700px,90vw);
     aspect-ratio:16/9;border-radius:8px;overflow:hidden;
   `;
-  vimeoEl.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/SZetOqiG_l0?autoplay=1"
-    style="width:100%;height:100%;border:none;" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  const vid = ytId(img.video);
+  // referrerpolicy: YouTube answers "error 153" when the embed arrives without a Referer
+  vimeoEl.innerHTML = vid
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0"
+        title="${(img.cap || "Video").replace(/"/g, "&quot;")}"
+        style="width:100%;height:100%;border:none;"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+    : "";
 } else {
-  if (vimeoEl) vimeoEl.style.display = "none";
+  if (vimeoEl) { vimeoEl.style.display = "none"; vimeoEl.innerHTML = ""; } // empty it so the video stops playing
 }
 
   // ── SPLAT ──────────────────────────────────────────────────────────────
@@ -1005,10 +1026,27 @@ if (img.video) {
   const thumbsEl = document.getElementById("lb-thumbs");
   thumbsEl.innerHTML = "";
   p.images.forEach((im, i) => {
-    const t = document.createElement("img");
-    t.src = im.thumb || (im.beforeAfter ? im.after : im.src);
-    t.alt = im.cap;
-    t.style.cssText = `height:56px;width:80px;object-fit:cover;cursor:pointer;border:2px solid ${i === lbIndex ? "#C4793A" : "transparent"};opacity:${i === lbIndex ? "1" : "0.55"};transition:all .2s;flex-shrink:0`;
+    const t = document.createElement(im.video ? "div" : "img");
+    const tStyle = `height:56px;width:80px;object-fit:cover;cursor:pointer;border:2px solid ${i === lbIndex ? "#C4793A" : "transparent"};opacity:${i === lbIndex ? "1" : "0.55"};transition:all .2s;flex-shrink:0`;
+    if (im.video) {
+      // video: YouTube thumbnail + play badge (wrapped in a div so the badge can sit on top)
+      t.style.cssText = tStyle + ";position:relative;background:#1a1a1a;box-sizing:border-box;overflow:hidden";
+      t.title = im.cap || "";
+      const vt = document.createElement("img");
+      vt.src = im.thumb || ytThumb(im.video);
+      vt.alt = im.cap || "Video";
+      vt.style.cssText = "width:100%;height:100%;object-fit:cover;display:block";
+      vt.onerror = () => { vt.style.display = "none"; };
+      const play = document.createElement("span");
+      play.innerHTML = "&#9654;";
+      play.style.cssText = "position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:10px;line-height:24px;text-align:center;padding-left:2px;pointer-events:none";
+      t.appendChild(vt);
+      t.appendChild(play);
+    } else {
+      t.src = im.thumb || (im.beforeAfter ? im.after : im.src);
+      t.alt = im.cap;
+      t.style.cssText = tStyle;
+    }
     t.onclick = (e) => {
       e.stopPropagation();
       lbIndex = i;

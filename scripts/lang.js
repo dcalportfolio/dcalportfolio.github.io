@@ -2,22 +2,21 @@ const T = {
   en: {
     'nav-portfolio': '<span class="nav-long">Portfolio</span><span class="nav-short">Works</span>', 'nav-about': 'About', 'nav-process': 'Process', 'nav-contact': 'Contact',
     'hero-desc': '19 years turning ideas into visual reality. Specialised in archviz and vehicle simulation.',
-    'hero-cta': 'View portfolio \u2192', 'stat1': 'Years of experience', 'stat2': 'Completed projects', 'stat3': 'Main sectors',
+    'flt-all': 'All', 'stat1': 'Years of<br>experience', 'stat2': 'Completed<br>projects', 'stat3': 'Main sectors',
     'portfolio-label': 'Work',
-    "pr-view": "View gallery →",
-    "pr1-k": "Archviz · Diputación de Valencia",
+    "pr1-k": "Archviz · Diputación de Valencia · 2023",
     "pr1-h": "A cycle and pedestrian overpass, seen before it exists",
-    "pr1-t": "Linking Sueca and Fortaleny. Good photo viewpoints were hard to find, so I combined the plans with terrain elevation data to place the 3D model in a faithful setting, then delivered day and night aerials, highway views, a bridge walkthrough and a video.",
+    "pr1-t": "<strong>Challenge:</strong> for most of the agreed views of the link between Sueca and Fortaleny, taking photographs was difficult or impossible.<br><strong>Solution:</strong> I recreated the whole area in 3D to produce pure renders.",
     "pr1-g": "Blender Cycles · Terrain elevation data · Video",
     "pr1-n": "6 images + video",
-    "pr2-k": "Archviz · Before / After · Alborache",
+    "pr2-k": "Archviz · Diputación de Valencia · 2025",
     "pr2-h": "A street redesign you can judge before it is built",
-    "pr2-t": "One-way traffic, continuous roadway and pavement, bollards, tactile paving and a new loading zone. I rebuilt the area as a 3D scene and projected the new design onto it, which kept the lighting realistic, and presented each key spot as an interactive before/after.",
+    "pr2-t": "<strong>Challenge:</strong> in Alborache, two of the renders had no room for their photographs. The bus stop needed a very wide angle, and Plaza de la Iglesia was too enclosed between streets to be shot in a single photo.<br><strong>Solution:</strong> one horizontal and one vertical panorama. Since a panoramic lens could not be simulated, I had to adapt the scene.",
     "pr2-g": "Blender Cycles · 3D scene of the existing street · Before/After sliders",
     "pr2-n": "4 comparisons",
-    "pr3-k": "Archviz · La Pobla de Vallbona",
+    "pr3-k": "Archviz · La Pobla de Vallbona City Council · 2026",
     "pr3-h": "From plans alone to a street and two squares you can picture",
-    "pr3-t": "I only received the plans, so I scanned the surfaces on site as the base for the 3D geometry. The avenue views are renders integrated into real photographs, and two landmark buildings were modelled from the scans for two further renders.",
+    "pr3-t": "<strong>Challenge:</strong> the redesigned squares were obstructed by the works that had torn up the whole avenue. In addition, one square had palm trees and street lamps that were due to be removed, and that prevented taking samples of the buildings enclosing the square.<br><strong>Solution:</strong> starting from scanned data, I recreated both squares in 3D.",
     "pr3-g": "Blender Cycles · On-site scanning · Photo integration",
     "pr3-n": "5 images",
     "pr4-k": "Archviz · Before / After · Otos",
@@ -95,22 +94,21 @@ const T = {
   es: {
     'nav-portfolio': '<span class="nav-long">Portfolio</span><span class="nav-short">Trabajos</span>', 'nav-about': 'Sobre m\u00ed', 'nav-process': 'Proceso', 'nav-contact': 'Contacto',
     'hero-desc': '19 a\u00f1os convirtiendo ideas en realidad visual. Especializado en archviz y simulaci\u00f3n.',
-    'hero-cta': 'Ver portfolio \u2192', 'stat1': 'A\u00f1os de experiencia', 'stat2': 'Proyectos completados', 'stat3': 'Sectores principales',
+    'flt-all': 'Todos', 'stat1': 'A\u00f1os de<br>experiencia', 'stat2': 'Proyectos<br>completados', 'stat3': 'Sectores principales',
     'portfolio-label': 'Trabajos',
-    "pr-view": "Ver galería →",
-    "pr1-k": "Archviz · Diputación de Valencia",
+    "pr1-k": "Archviz · Diputación de Valencia · 2023",
     "pr1-h": "Una pasarela ciclopeatonal que se ve antes de existir",
-    "pr1-t": "Une Sueca y Fortaleny. Era difícil encontrar puntos de fotografía con buena vista, así que combiné los planos con datos de elevación del terreno para situar el modelo 3D en un entorno fiel, y entregué aéreas de día y de noche, vistas de la carretera, un recorrido por la pasarela y un vídeo.",
+    "pr1-t": "<strong>Reto:</strong> para la mayoría de las vistas pactadas del enlace entre Sueca y Fortaleny, tomar fotografías era difícil o imposible.<br><strong>Solución:</strong> recreé toda la zona en 3D para hacer renders puros.",
     "pr1-g": "Blender Cycles · Datos de elevación del terreno · Vídeo",
     "pr1-n": "6 imágenes + vídeo",
-    "pr2-k": "Archviz · Antes / Después · Alborache",
+    "pr2-k": "Archviz · Diputación de Valencia · 2025",
     "pr2-h": "Un rediseño de calle que se puede valorar antes de construirlo",
-    "pr2-t": "Tráfico en un solo sentido, plataforma única de calzada y acera, bolardos, pavimento táctil y una nueva zona de carga y descarga. Reproduje la zona en una escena 3D y proyecté sobre ella el diseño nuevo, lo que mantuvo la iluminación realista, y presenté cada punto clave como un antes/después interactivo.",
+    "pr2-t": "<strong>Reto:</strong> en Alborache, dos de los renders no tenían espacio para sus fotografías. La parada de autobús necesitaba un ángulo muy abierto y la Plaza de la Iglesia estaba demasiado encerrada entre calles para sacarla en una sola foto.<br><strong>Solución:</strong> una panorámica horizontal y otra vertical. Como no se podía simular una lente panorámica, tuve que adaptar la escena.",
     "pr2-g": "Blender Cycles · Escena 3D de la calle existente · Sliders antes/después",
     "pr2-n": "4 comparativas",
-    "pr3-k": "Archviz · La Pobla de Vallbona",
+    "pr3-k": "Archviz · Ayuntamiento de la Pobla de Vallbona · 2026",
     "pr3-h": "De unos simples planos a una calle y dos plazas que ya se ven",
-    "pr3-t": "Solo recibí los planos, así que escaneé las superficies in situ como base de la geometría 3D. Las vistas generales de la avenida integran los renders sobre fotografías reales, y dos edificios singulares se modelaron a partir de los escaneos para otros dos renders.",
+    "pr3-t": "<strong>Reto:</strong> las plazas rediseñadas estaban obstaculizadas por las obras que habían levantado la avenida entera. Además, una de las plazas tenía palmeras y farolas que iban a retirarse y que impedían tomar muestras de los edificios que cierran la plaza.<br><strong>Solución:</strong> a partir de datos escaneados, recreé ambas plazas en 3D.",
     "pr3-g": "Blender Cycles · Escaneo in situ · Integración en fotografía",
     "pr3-n": "5 imágenes",
     "pr4-k": "Archviz · Antes / Después · Otos",
@@ -219,3 +217,18 @@ document.getElementById('contact-form').addEventListener('submit', function (e) 
   const btn = this.querySelector('.form-submit');
   btn.textContent = lang === 'es' ? 'Enviando...' : 'Sending...';
 });
+
+/* PROJECT FILTER: buttons All / Archviz / Real-Time (next to the "Work" label).
+   Each project row carries data-cat="archviz" | "realtime" (| "other").
+   Uses its own class instead of the [hidden] attribute, so projects you
+   keep hidden on purpose stay hidden. */
+function filterProjects(cat) {
+  document.querySelectorAll('.pr-row[data-cat]').forEach(row => {
+    row.classList.toggle('is-filtered-out', cat !== 'all' && row.dataset.cat !== cat);
+  });
+  document.querySelectorAll('.work-filter').forEach(btn => {
+    const on = btn.dataset.filter === cat;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
