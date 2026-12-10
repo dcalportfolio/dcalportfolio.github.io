@@ -702,7 +702,7 @@ if (img.video) {
     lbImg.parentNode.insertBefore(vimeoEl, lbImg);
   }
   vimeoEl.style.cssText = `
-    display:block;width:min(700px,90vw);
+    display:block;width:min(700px,90vw);position:relative;z-index:2;
     aspect-ratio:16/9;border-radius:8px;overflow:hidden;
   `;
   const vid = ytId(img.video);
@@ -728,8 +728,12 @@ if (img.video) {
     destroySplat();
   }
 
-  if (img.splat) {
-    // handled above — skip the normal image / before-after branches
+  if (img.splat || img.video || img.turntable) {
+    // handled above — skip the normal image / before-after branches.
+    // (Video and turntable items used to fall through to the image branch,
+    // which re-showed the image layers on top of them; on a hard reload the
+    // previous photo then stayed on screen and covered the video.)
+    lbLoadToken++; // cancel any image load still pending from the previous item
   } else if (img.beforeAfter) {
     // Hide normal image, show before-after slider
     lbImg.style.display = "none";

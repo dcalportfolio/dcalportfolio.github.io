@@ -192,7 +192,7 @@ nav {
   font-size: var(--fs-display-hero);
   line-height: .95;
   letter-spacing: .04em;
-  color: #F4f4f4;
+  color: var(--ink);
   margin-bottom: .6rem;
   opacity: 0;
   animation: fadeUp .8s .35s forwards
@@ -267,7 +267,7 @@ nav {
   font-family: var(--fd);
   font-size: var(--fs-display-md);
   line-height: 1;
-  color: #F4f4f4;
+  color: var(--ink);
   letter-spacing: .05em
 }
 
@@ -328,7 +328,7 @@ section {
   grid-template-columns: clamp(220px, 20vw, 290px) minmax(0, 1fr);
   gap: 1.8rem;
   align-items: center;
-  padding: .8rem var(--outer);
+  padding: .8rem calc(3rem + var(--outer));
   border-bottom: 1px solid var(--border)
 }
 
@@ -488,7 +488,8 @@ section {
 
 .skill-detail {
   font-size: var(--fs-xs);
-  color: var(--ink-light);
+  color: var(--accent);
+  font-weight: 500;
   display: flex;
   flex-wrap: wrap;
   gap: .5rem .9rem
@@ -636,8 +637,8 @@ section {
 
 .step-num {
   font-family: var(--fd);
-  font-size: var(--fs-display-lg);
-  color: var(--border);
+  font-size: calc(var(--fs-display-lg) * .75);
+  color: var(--accent);
   line-height: 1;
   margin-bottom: 1rem;
   letter-spacing: .05em
