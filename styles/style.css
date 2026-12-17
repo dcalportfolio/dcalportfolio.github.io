@@ -13,7 +13,7 @@
   --accent: #313232;
   --accent-warm: #C4793A;
   --border: rgba(0, 0, 0, 0.1);
-  --fd: 'JetBrains Mono', monospace;
+  --fd: 'IBM Plex Mono', monospace;
   --fb: 'DM Sans', sans-serif;
 
   /* Type scale — body/UI text (3 sizes) */
@@ -21,11 +21,11 @@
   --fs-sm: 13px;   /* plain component text: timeline, steps, form fields, skill names */
   --fs-base: 16px; /* body paragraph copy */
 
-  /* Type scale — display (JetBrains Mono) headings (4 sizes) */
-  --fs-display-sm: 1.15rem;                  /* footer logo, project title, pill filters */
-  --fs-display-md: 1.7rem;                  /* nav logo, stat numbers */
-  --fs-display-lg: clamp(1.8rem, 3.4vw, 3rem);  /* section titles, process step numerals */
-  --fs-display-hero: clamp(1.8rem, 4.4vw, 3.6rem); /* hero title */
+  /* Type scale — display (IBM Plex Mono) headings (4 sizes) */
+  --fs-display-sm: 1.2rem;                  /* footer logo, project title, pill filters */
+  --fs-display-md: 1.8rem;                  /* nav logo, stat numbers */
+  --fs-display-lg: clamp(1.9rem, 3.6vw, 3.2rem);  /* section titles, process step numerals */
+  --fs-display-hero: clamp(1.8rem, 4.6vw, 3.8rem); /* hero title */
 
   /* Not part of the type scale — these size icon glyphs (×, ‹, ›), not running text */
   --fs-icon-lg: 1.8rem;
@@ -192,7 +192,7 @@ nav {
   font-size: var(--fs-display-hero);
   font-weight: 500;
   line-height: 1.15;
-  letter-spacing: -.03em;
+  letter-spacing: -.02em;
   color: var(--ink);
   margin-bottom: .6rem;
   opacity: 0;
@@ -304,7 +304,7 @@ section {
   font-size: var(--fs-display-lg);
   font-weight: 500;
   line-height: 1.15;
-  letter-spacing: -.02em;
+  letter-spacing: -.01em;
   color: var(--ink);
   margin-bottom: 1rem
 }
@@ -422,7 +422,7 @@ section {
   font-size: var(--fs-display-sm);
   font-weight: 500;
   line-height: 1.25;
-  letter-spacing: -.01em;
+  letter-spacing: 0;
   color: var(--ink);
   margin: .25rem 0 .45rem
 }
@@ -962,7 +962,7 @@ footer {
   }
 
   .pr-headline {
-    font-size: 1.05rem
+    font-size: 1.1rem
   }
 
   .pr-tags {
