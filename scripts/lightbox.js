@@ -268,7 +268,6 @@ const PROJECTS = {
       "Renovación urbana de una calle y dos plazas en La Pobla de Vallbona, Valencia (España)",
     images: [
       { src: "images/dcal_avcolom_plaza_14_A.webp", cap: "Square · Aerial view A" },
-      { src: "images/dcal_avcolom_plaza_14_B.webp", cap: "Square · Aerial view B" },
       { src: "images/dcal_avcolom_casa_cultura_12.webp", cap: "Casa de la Cultura square" },
       { src: "images/dcal_avcolom_sanvicente_01.webp", cap: "San Vicente area" },
       { src: "images/dcal_avcolom_vista04_02.webp", cap: "Street view" },

@@ -13,7 +13,7 @@
   --accent: #313232;
   --accent-warm: #C4793A;
   --border: rgba(0, 0, 0, 0.1);
-  --fd: 'Bebas Neue', sans-serif;
+  --fd: 'JetBrains Mono', monospace;
   --fb: 'DM Sans', sans-serif;
 
   /* Type scale — body/UI text (3 sizes) */
@@ -21,11 +21,11 @@
   --fs-sm: 13px;   /* plain component text: timeline, steps, form fields, skill names */
   --fs-base: 16px; /* body paragraph copy */
 
-  /* Type scale — display (Bebas Neue) headings (4 sizes) */
-  --fs-display-sm: 1.5rem;                  /* footer logo, project title, pill filters */
-  --fs-display-md: 2.2rem;                  /* nav logo, stat numbers */
-  --fs-display-lg: clamp(2.8rem, 5vw, 4.5rem);  /* section titles, process step numerals */
-  --fs-display-hero: clamp(2.6rem, 5.6vw, 4.6rem); /* hero title */
+  /* Type scale — display (JetBrains Mono) headings (4 sizes) */
+  --fs-display-sm: 1.15rem;                  /* footer logo, project title, pill filters */
+  --fs-display-md: 1.7rem;                  /* nav logo, stat numbers */
+  --fs-display-lg: clamp(1.8rem, 3.4vw, 3rem);  /* section titles, process step numerals */
+  --fs-display-hero: clamp(1.8rem, 4.4vw, 3.6rem); /* hero title */
 
   /* Not part of the type scale — these size icon glyphs (×, ‹, ›), not running text */
   --fs-icon-lg: 1.8rem;
@@ -91,7 +91,7 @@ nav {
 .nav-logo {
   font-family: var(--fd);
   font-size: var(--fs-display-md);
-  letter-spacing: .08em;
+  letter-spacing: 0;
   color: #fff;
   text-decoration: none;
   line-height: 1;
@@ -190,8 +190,9 @@ nav {
 .hero-title {
   font-family: var(--fd);
   font-size: var(--fs-display-hero);
-  line-height: .95;
-  letter-spacing: .04em;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.03em;
   color: var(--ink);
   margin-bottom: .6rem;
   opacity: 0;
@@ -268,7 +269,7 @@ nav {
   font-size: var(--fs-display-md);
   line-height: 1;
   color: var(--ink);
-  letter-spacing: .05em
+  letter-spacing: 0
 }
 
 .stat-label {
@@ -301,8 +302,9 @@ section {
 .section-title {
   font-family: var(--fd);
   font-size: var(--fs-display-lg);
-  line-height: 1;
-  letter-spacing: .04em;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.02em;
   color: var(--ink);
   margin-bottom: 1rem
 }
@@ -365,6 +367,43 @@ section {
   transform: scale(1.04)
 }
 
+/* Projects with several galleries: the cover sits on top of a small pile of
+   covers from the other galleries (1 layer = 2 galleries, 2 layers = 3 or more). */
+.pr-stack {
+  position: relative;
+  margin: .5rem 0 .6rem
+}
+
+.pr-stack-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 3px solid #f2f2f2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+  pointer-events: none;
+  transition: transform .3s ease
+}
+
+.pr-stack-layer-1 {
+  filter: brightness(.88);
+  transform: translate(.5rem, .3rem) rotate(2deg)
+}
+
+.pr-stack-layer-2 {
+  filter: brightness(.72);
+  transform: translate(1rem, .5rem) rotate(4deg)
+}
+
+.pr-stack:hover .pr-stack-layer-1 {
+  transform: translate(.8rem, .35rem) rotate(3.5deg)
+}
+
+.pr-stack:hover .pr-stack-layer-2 {
+  transform: translate(1.35rem, .5rem) rotate(6deg)
+}
+
 .pr-count {
   position: absolute;
   left: .5rem;
@@ -381,11 +420,40 @@ section {
 .pr-headline {
   font-family: var(--fd);
   font-size: var(--fs-display-sm);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: .04em;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -.01em;
   color: var(--ink);
   margin: .25rem 0 .45rem
+}
+
+.pr-headline-link {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .15em;
+  transition: text-decoration-color .2s
+}
+
+.pr-headline-link:hover {
+  text-decoration-color: currentColor
+}
+
+.pr-headline-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px
 }
 
 .pr-text {
@@ -412,6 +480,16 @@ section {
   flex-wrap: wrap;
   gap: .4rem;
   margin-top: .7rem
+}
+
+.pr-links-label {
+  align-self: center;
+  margin-right: .3rem;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-mid)
 }
 
 .pr-btn {
@@ -637,11 +715,11 @@ section {
 
 .step-num {
   font-family: var(--fd);
-  font-size: calc(var(--fs-display-lg) * .75);
+  font-size: calc(var(--fs-display-lg) * .55);
   color: var(--accent);
   line-height: 1;
   margin-bottom: 1rem;
-  letter-spacing: .05em
+  letter-spacing: 0
 }
 
 .step-title {
@@ -745,7 +823,7 @@ footer {
 .footer-logo {
   font-family: var(--fd);
   font-size: var(--fs-display-sm);
-  letter-spacing: .08em;
+  letter-spacing: 0;
   color: rgba(255, 255, 255, .3);
   display: flex;
   align-items: center;
@@ -856,6 +934,25 @@ footer {
     aspect-ratio: 5 / 2
   }
 
+  /* single-column layout: the layers peek out below the cover, like stacked cards */
+  .pr-stack {
+    margin: 0 0 1.2rem
+  }
+
+  .pr-stack-layer {
+    border-width: 2px
+  }
+
+  .pr-stack-layer-1,
+  .pr-stack:hover .pr-stack-layer-1 {
+    transform: translateY(.7rem) scale(.96)
+  }
+
+  .pr-stack-layer-2,
+  .pr-stack:hover .pr-stack-layer-2 {
+    transform: translateY(1.4rem) scale(.92)
+  }
+
   .pr-text {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -865,7 +962,7 @@ footer {
   }
 
   .pr-headline {
-    font-size: 1.35rem
+    font-size: 1.05rem
   }
 
   .pr-tags {

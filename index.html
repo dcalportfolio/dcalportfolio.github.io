@@ -8,7 +8,7 @@
     <title>Daniel Cal — Archviz &amp; Real-Time 3D Artist</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles/style.css" />
@@ -68,11 +68,11 @@
         <article class="pr-row reveal" data-cat="archviz">
           <button type="button" class="pr-media" onclick="openLightbox('archviz_UrbanRenov')" aria-label="From plans alone to a street and two squares you can picture">
             <img src="images/dcal_avcolom_plaza_14_A.webp" alt="" loading="lazy" style="object-position: center center" />
-            <span class="pr-count" data-i18n="pr3-n">5 images</span>
+            <span class="pr-count" data-i18n="pr3-n">4 images</span>
           </button>
           <div class="pr-body">
             <div class="pr-kicker" data-i18n="pr3-k">Archviz · La Pobla de Vallbona City Council · 2026</div>
-            <h3 class="pr-headline" data-i18n="pr3-h">From plans alone to a street and two squares you can picture</h3>
+            <h3 class="pr-headline"><button type="button" class="pr-headline-link" data-i18n="pr3-h" onclick="openLightbox('archviz_UrbanRenov')">From plans alone to a street and two squares you can picture</button></h3>
             <p class="pr-text" data-i18n="pr3-t"><strong>Challenge:</strong> the redesigned squares were obstructed by the works that had torn up the whole avenue. In addition, one square had palm trees and street lamps that were due to be removed, and that prevented taking samples of the buildings enclosing the square.<br><strong>Solution:</strong> starting from scanned data, I recreated both squares in 3D.</p>
             <p class="pr-tags" data-i18n="pr3-g">Blender Cycles · On-site scanning · Photo integration</p>
           </div>
@@ -84,7 +84,7 @@
           </button>
           <div class="pr-body">
             <div class="pr-kicker" data-i18n="pr2-k">Archviz · Diputación de Valencia · 2025</div>
-            <h3 class="pr-headline" data-i18n="pr2-h">A street redesign you can judge before it is built</h3>
+            <h3 class="pr-headline"><button type="button" class="pr-headline-link" data-i18n="pr2-h" onclick="openLightbox('archviz_MainStr')">A street redesign you can judge before it is built</button></h3>
             <p class="pr-text" data-i18n="pr2-t"><strong>Challenge:</strong> in Alborache, two of the renders had no room for their photographs. The bus stop needed a very wide angle, and Plaza de la Iglesia was too enclosed between streets to be shot in a single photo.<br><strong>Solution:</strong> one horizontal and one vertical panorama. Since a panoramic lens could not be simulated, I had to adapt the scene.</p>
             <p class="pr-tags" data-i18n="pr2-g">Blender Cycles · 3D scene of the existing street · Before/After sliders</p>
           </div>
@@ -96,22 +96,27 @@
           </button>
           <div class="pr-body">
             <div class="pr-kicker" data-i18n="pr1-k">Archviz · Diputación de Valencia · 2023</div>
-            <h3 class="pr-headline" data-i18n="pr1-h">A cycle and pedestrian overpass, seen before it exists</h3>
+            <h3 class="pr-headline"><button type="button" class="pr-headline-link" data-i18n="pr1-h" onclick="openLightbox('archviz_Overpass')">A cycle and pedestrian overpass, seen before it exists</button></h3>
             <p class="pr-text" data-i18n="pr1-t"><strong>Challenge:</strong> for most of the agreed views of the link between Sueca and Fortaleny, taking photographs was difficult or impossible.<br><strong>Solution:</strong> I recreated the whole area in 3D to produce pure renders.</p>
             <p class="pr-tags" data-i18n="pr1-g">Blender Cycles · Terrain elevation data · Video</p>
           </div>
         </article>
         <article class="pr-row reveal" data-cat="realtime">
-          <button type="button" class="pr-media" onclick="openLightbox('motorsport_FE')" aria-label="Race cars lean enough for real-time driver training">
+          <div class="pr-stack pr-stack-3">
+            <img class="pr-stack-layer pr-stack-layer-2" src="images/dcal_indycar_street_01.webp" alt="" loading="lazy" />
+            <img class="pr-stack-layer pr-stack-layer-1" src="images/dcal_nismo_04.webp" alt="" loading="lazy" />
+            <button type="button" class="pr-media" onclick="openLightbox('motorsport_FE')" aria-label="Race cars lean enough for real-time driver training">
             <img src="images/dcal_Formula_E_gen2_Audi-logos_top_side.webp" alt="" loading="lazy" style="object-position: center center" />
             <span class="pr-count" data-i18n="pr7-n">9 galleries</span>
           </button>
+          </div>
           <div class="pr-body">
             <div class="pr-kicker" data-i18n="pr7-k">Real-time · Motorsport simulator · 2016–2024</div>
-            <h3 class="pr-headline" data-i18n="pr7-h">Race cars lean enough for real-time driver training</h3>
-            <p class="pr-text" data-i18n="pr7-t">Vehicle models for a motorsport simulator that racing brands used to train drivers. Each car keeps a tight polygon budget, around 30–47k triangles including cockpit, wheels and steering wheel, across Formula E, IndyCar, NASCAR, Super Formula, Super GT500, Formula 2, STC 2000 and Stock Car Brasil.</p>
+            <h3 class="pr-headline"><button type="button" class="pr-headline-link" data-i18n="pr7-h" onclick="openLightbox('motorsport_FE')">Race cars lean enough for real-time driver training</button></h3>
+            <p class="pr-text" data-i18n="pr7-t">Vehicle models for a motorsport simulator that world-class racing brands used for driver training sessions. Each car keeps a tight polygon budget, around 30–47k triangles including cockpit, wheels and steering wheel.</p>
             <p class="pr-tags" data-i18n="pr7-g">Blender · Real-time vehicle assets</p>
             <div class="pr-links">
+            <span class="pr-links-label" data-i18n="lbl-galleries">Galleries</span>
             <button type="button" class="pr-btn" onclick="openLightbox('motorsport_FE')">Formula E 🏁</button>
             <button type="button" class="pr-btn" onclick="openLightbox('motorsport_GTR')">Nismo GT500 🇯🇵</button>
             <button type="button" class="pr-btn" onclick="openLightbox('motorsport_indycar')">IndyCar 🇺🇸</button>
@@ -125,16 +130,21 @@
           </div>
         </article>
         <article class="pr-row reveal" data-cat="realtime">
-          <button type="button" class="pr-media" onclick="openLightbox('simulation_Cargo')" aria-label="Ships and port machinery to practise on before the real thing">
+          <div class="pr-stack pr-stack-3">
+            <img class="pr-stack-layer pr-stack-layer-2" src="images/dcal_scenarios_graneles01.webp" alt="" loading="lazy" />
+            <img class="pr-stack-layer pr-stack-layer-1" src="images/dcal_gottwald8.webp" alt="" loading="lazy" />
+            <button type="button" class="pr-media" onclick="openLightbox('simulation_Cargo')" aria-label="Ships and port machinery to practise on before the real thing">
             <img src="images/dcal_cargo_gallery.webp" alt="" loading="lazy" style="object-position: center center" />
             <span class="pr-count" data-i18n="pr8-n">3 galleries</span>
           </button>
+          </div>
           <div class="pr-body">
             <div class="pr-kicker" data-i18n="pr8-k">Real-time · Training simulators · Port of Valencia · 2011–2015</div>
-            <h3 class="pr-headline" data-i18n="pr8-h">Ships and port machinery to practise on before the real thing</h3>
+            <h3 class="pr-headline"><button type="button" class="pr-headline-link" data-i18n="pr8-h" onclick="openLightbox('simulation_Cargo')">Ships and port machinery to practise on before the real thing</button></h3>
             <p class="pr-text" data-i18n="pr8-t">Learning simulators for the Port of Valencia. Cargo ships of different sizes and deck types to practise placing containers in holds and handling hatch covers, plus the machines around them: mobile crane, straddle carrier, transtainer, reachstacker, trailer tractor, two forklifts and a cargo truck.</p>
             <p class="pr-tags" data-i18n="pr8-g">Blender · Real-time assets · Scenarios</p>
             <div class="pr-links">
+            <span class="pr-links-label" data-i18n="lbl-galleries">Galleries</span>
             <button type="button" class="pr-btn" onclick="openLightbox('simulation_Cargo')" data-i18n="pr8-l1">Cargo ships</button>
             <button type="button" class="pr-btn" onclick="openLightbox('simulation_HeavyMachineryHarbour')" data-i18n="pr8-l2">Harbour machinery</button>
             <button type="button" class="pr-btn" onclick="openLightbox('simulation_harbour_Scenarios')" data-i18n="pr8-l3">Scenarios</button>
@@ -142,32 +152,40 @@
           </div>
         </article>
         <article class="pr-row reveal" data-cat="realtime">
-          <button type="button" class="pr-media" onclick="openLightbox('simulation_HeavyMachinery')" aria-label="Heavy mining machines and an open-pit mine for operator training">
+          <div class="pr-stack pr-stack-2">
+            <img class="pr-stack-layer pr-stack-layer-1" src="images/dcal_scenarios_cantera_pf_01.webp" alt="" loading="lazy" />
+            <button type="button" class="pr-media" onclick="openLightbox('simulation_HeavyMachinery')" aria-label="Heavy mining machines and an open-pit mine for operator training">
             <img src="images/CAT_994D02.webp" alt="" loading="lazy" style="object-position: center center" />
             <span class="pr-count" data-i18n="pr9-n">2 galleries</span>
           </button>
+          </div>
           <div class="pr-body">
             <div class="pr-kicker" data-i18n="pr9-k">Real-time · Training simulators · Chile · 2013–2015</div>
-            <h3 class="pr-headline" data-i18n="pr9-h">Heavy mining machines and an open-pit mine for operator training</h3>
+            <h3 class="pr-headline"><button type="button" class="pr-headline-link" data-i18n="pr9-h" onclick="openLightbox('simulation_HeavyMachinery')">Heavy mining machines and an open-pit mine for operator training</button></h3>
             <p class="pr-text" data-i18n="pr9-t">In 2013 a mining company in Chile commissioned several machines and an open-pit mine scenario so its operators could learn to handle them in a simulator.</p>
             <p class="pr-tags" data-i18n="pr9-g">Blender · Real-time assets</p>
             <div class="pr-links">
+            <span class="pr-links-label" data-i18n="lbl-galleries">Galleries</span>
             <button type="button" class="pr-btn" onclick="openLightbox('simulation_HeavyMachinery')" data-i18n="pr9-l1">Mining machinery</button>
             <button type="button" class="pr-btn" onclick="openLightbox('simulation_mining_Scenarios')" data-i18n="pr9-l2">Scenarios</button>
             </div>
           </div>
         </article>
         <article class="pr-row reveal" data-cat="realtime">
-          <button type="button" class="pr-media" onclick="openLightbox('simulation_Car')" aria-label="Road cars built to run smoothly in a driving simulator">
+          <div class="pr-stack pr-stack-2">
+            <img class="pr-stack-layer pr-stack-layer-1" src="images/dcal_scenarios_1.webp" alt="" loading="lazy" />
+            <button type="button" class="pr-media" onclick="openLightbox('simulation_Car')" aria-label="Road cars built to run smoothly in a driving simulator">
             <img src="images/bmw_x5_front_back.webp" alt="" loading="lazy" style="object-position: center bottom" />
-            <span class="pr-count" data-i18n="pr10-n">7 images</span>
+            <span class="pr-count" data-i18n="pr10-n">2 galleries</span>
           </button>
+          </div>
           <div class="pr-body">
             <div class="pr-kicker" data-i18n="pr10-k">Real-time · Driving simulator · 2007–2010</div>
-            <h3 class="pr-headline" data-i18n="pr10-h">Road cars built to run smoothly in a driving simulator</h3>
+            <h3 class="pr-headline"><button type="button" class="pr-headline-link" data-i18n="pr10-h" onclick="openLightbox('simulation_Car')">Road cars built to run smoothly in a driving simulator</button></h3>
             <p class="pr-text" data-i18n="pr10-t">Vehicle models for car driving simulators, built with a lean polygon budget so they run in real time.</p>
             <p class="pr-tags" data-i18n="pr10-g">Blender · Real-time assets</p>
             <div class="pr-links">
+            <span class="pr-links-label" data-i18n="lbl-galleries">Galleries</span>
             <button type="button" class="pr-btn" onclick="openLightbox('simulation_Car')" data-i18n="pr10-l1">Car models</button>
             <button type="button" class="pr-btn" onclick="openLightbox('simulation_driving_Scenarios')" data-i18n="pr9-l2">Scenarios</button>            
             </div>
@@ -181,7 +199,7 @@
           </button>
           <div class="pr-body">
             <div class="pr-kicker" data-i18n="pr4-k">Archviz · Before / After · Otos</div>
-            <h3 class="pr-headline" data-i18n="pr4-h">Two design options for a town square, compared with today&#8217;s</h3>
+            <h3 class="pr-headline"><button type="button" class="pr-headline-link" data-i18n="pr4-h" onclick="openLightbox('archviz_TwnSqr')">Two design options for a town square, compared with today&#8217;s</button></h3>
             <p class="pr-text" data-i18n="pr4-t">Both proposals for the square in Otos are shown from the same viewpoint as the existing square, so the difference between the options is immediate.</p>
             <p class="pr-tags" data-i18n="pr4-g">Blender Cycles · Before/After sliders</p>
           </div>
@@ -193,7 +211,7 @@
           </button>
           <div class="pr-body">
             <div class="pr-kicker" data-i18n="pr5-k">Archviz · Before / After · Villar del Arzobispo</div>
-            <h3 class="pr-headline" data-i18n="pr5-h">A main road renovation, shown before and after</h3>
+            <h3 class="pr-headline"><button type="button" class="pr-headline-link" data-i18n="pr5-h" onclick="openLightbox('archviz_MainRd')">A main road renovation, shown before and after</button></h3>
             <p class="pr-text" data-i18n="pr5-t">Previsualisation of the main road renovation in Villar del Arzobispo, presented as an interactive comparison between the current road and the proposal.</p>
             <p class="pr-tags" data-i18n="pr5-g">Blender Cycles · Before/After slider</p>
           </div>
@@ -205,23 +223,28 @@
           </button>
           <div class="pr-body">
             <div class="pr-kicker" data-i18n="pr6-k">Archviz · Generalitat Valenciana · Elche City Council</div>
-            <h3 class="pr-headline" data-i18n="pr6-h">Previsualising the second phase of Elche&#8217;s southern ring road</h3>
+            <h3 class="pr-headline"><button type="button" class="pr-headline-link" data-i18n="pr6-h" onclick="openLightbox('archviz_RingRoad')">Previsualising the second phase of Elche&#8217;s southern ring road</button></h3>
             <p class="pr-text" data-i18n="pr6-t">Aerial and road-level views of the new ring road across the hospital area, the golf area and a roundabout approach.</p>
             <p class="pr-tags" data-i18n="pr6-g">Blender Cycles · Aerial and road-level views</p>
           </div>
         </article>
 
         <article class="pr-row reveal" data-cat="other" hidden>
-          <button type="button" class="pr-media" onclick="openLightbox('other_Gunnimals')" aria-label="Range beyond archviz and simulation">
+          <div class="pr-stack pr-stack-3">
+            <img class="pr-stack-layer pr-stack-layer-2" src="images/dcal_road_bike_01.webp" alt="" loading="lazy" />
+            <img class="pr-stack-layer pr-stack-layer-1" src="images/dcal_sculpt_shrek.webp" alt="" loading="lazy" />
+            <button type="button" class="pr-media" onclick="openLightbox('other_Gunnimals')" aria-label="Range beyond archviz and simulation">
             <img src="images/dcal_gunnimals_03.webp" alt="" loading="lazy" style="object-position: center center" />
             <span class="pr-count" data-i18n="pr11-n">3 galleries</span>
           </button>
+          </div>
           <div class="pr-body">
             <div class="pr-kicker" data-i18n="pr11-k">Game art · Sculpting · Props</div>
-            <h3 class="pr-headline" data-i18n="pr11-h">Range beyond archviz and simulation</h3>
+            <h3 class="pr-headline"><button type="button" class="pr-headline-link" data-i18n="pr11-h" onclick="openLightbox('other_Gunnimals')">Range beyond archviz and simulation</button></h3>
             <p class="pr-text" data-i18n="pr11-t">Smaller pieces that show range: art for the mobile game Gunnimals, a ZBrush sculpt and a road bike model with before/after.</p>
             <p class="pr-tags" data-i18n="pr11-g">Blender · ZBrush</p>
             <div class="pr-links">
+            <span class="pr-links-label" data-i18n="lbl-galleries">Galleries</span>
             <button type="button" class="pr-btn" onclick="openLightbox('other_Gunnimals')">Gunnimals - Mobile Game</button>
             <button type="button" class="pr-btn" onclick="openLightbox('other_Sculpt')" data-i18n="pr11-l2">Sculpt</button>
             <button type="button" class="pr-btn" onclick="openLightbox('simulation_RoadBike')" data-i18n="pr11-l3">Road bike</button>
@@ -241,21 +264,22 @@
             19 years making images that speak.
           </h2>
           <p id="about-p1">
-            I&#8217;m <strong>Daniel Cal</strong>, a 3D artist based in Valencia,
-            Spain. Since 2007 I&#8217;ve been turning ideas, blueprints and
+            I&#8217;m <strong>Daniel Cal</strong>, a Archviz & Real-Time 
+            3D artist based in Valencia, Spain. Since 2007 
+            I&#8217;ve been turning ideas, blueprints and
             sketches into images that communicate, convince and make projects work.
           </p>
           <p id="about-p2">
             My speciality is <strong>architectural visualisation</strong> and
             <strong>vehicle, environment and props</strong> modeling for simulators, though I&#8217;ve worked on
-            comissioned interior design, product and animation projects for clients across
+            comissioned interior design, product and audiovisual projects for clients across
             Spain.
           </p>
           <p id="about-p3">
             The last 10 years I&#8217;ve worked as a freelancer, giving me a
             complete project vision: from briefing to delivery. I&#8217;m now
-            looking to join a <strong>stable team</strong> where I can keep
-            growing.
+            open to joining a <strong>stable team</strong> or continuing as a
+            <strong>freelancer</strong>, wherever I can keep growing.
           </p>
           <div class="about-card about-card-skills">
             <div class="about-card-title" id="about-skills">Skills</div>
@@ -296,20 +320,6 @@
         <div class="about-visual reveal">
           <div class="about-card">
             <div class="about-card-title" id="about-timeline">Career</div>
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div>
-                <div class="timeline-head">
-                  <div class="timeline-year">2026</div>
-                  <div class="timeline-role" id="tl0-role">
-                    Turnaround Coordinator
-                  </div>
-                </div>
-                <div class="timeline-company" id="tl0-co">
-                  Manises Airport (Valencia)
-                </div>
-              </div>
-            </div>
             <div class="timeline-item">
               <div class="timeline-dot"></div>
               <div>
@@ -580,9 +590,9 @@
             left: 50%;
             transform: translateX(-50%);
             z-index: 5;
-            font-family: 'Bebas Neue', sans-serif;
+            font-family: 'JetBrains Mono', monospace;
             font-size: var(--fs-display-sm);
-            letter-spacing: 0.08em;
+            letter-spacing: 0;
             color: #fff;
             text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
             white-space: nowrap;
