@@ -91,6 +91,7 @@ nav {
 .nav-logo {
   font-family: var(--fd);
   font-size: var(--fs-display-md);
+  font-weight: 700;
   letter-spacing: 0;
   color: #fff;
   text-decoration: none;
@@ -190,7 +191,7 @@ nav {
 .hero-title {
   font-family: var(--fd);
   font-size: var(--fs-display-hero);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: -.02em;
   color: var(--ink);
