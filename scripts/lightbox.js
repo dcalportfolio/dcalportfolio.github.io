@@ -490,12 +490,13 @@ let lbFrontIsA = true; // which of #lb-img / #lb-img-b is currently the visible 
 //   "strip"   – the bottom thumbnail strip lists every gallery of the project,
 //               one after another, each starting with its name
 //   "endcard" – a last slide after the final image offers the other galleries
+// (All projects currently use "strip"; change `nav` on a project to try another.)
 // To compare them quickly, add ?nav=tabs (or menu, flow, strip, endcard) to the
 // page address: that switcher is then used for every project.
 // To add a gallery to a project, add it to `items`; ids must exist in PROJECTS.
 const GALLERY_GROUPS = {
   motorsport: {
-    nav: "menu",
+    nav: "strip",
     items: [
       { id: "motorsport_FE",       en: "Formula E",    es: "Formula E",    tag: "🏁" },
       { id: "motorsport_GTR",      en: "Nismo GT500",  es: "Nismo GT500",  tag: "🇯🇵" },
@@ -509,7 +510,7 @@ const GALLERY_GROUPS = {
     ],
   },
   port: {
-    nav: "flow",
+    nav: "strip",
     items: [
       { id: "simulation_Cargo",                en: "Cargo ships",       es: "Barcos de carga" },
       { id: "simulation_HeavyMachineryHarbour", en: "Harbour machinery", es: "Maquinaria de puerto" },
@@ -517,7 +518,7 @@ const GALLERY_GROUPS = {
     ],
   },
   mining: {
-    nav: "tabs",
+    nav: "strip",
     items: [
       { id: "simulation_HeavyMachinery",     en: "Mining machinery", es: "Maquinaria minera" },
       { id: "simulation_mining_Scenarios",   en: "Scenarios",        es: "Escenarios" },
@@ -532,7 +533,7 @@ const GALLERY_GROUPS = {
   },
   // "Range beyond archviz and simulation" (hidden for now in index.html)
   other: {
-    nav: "endcard",
+    nav: "strip",
     items: [
       { id: "other_Gunnimals",     en: "Gunnimals",  es: "Gunnimals" },
       { id: "other_Sculpt",        en: "Sculpt",     es: "Escultura" },
@@ -796,7 +797,7 @@ function makeStripLabel(it, own) {
   const b = lbEl("button", "lbg-sep" + (own ? " is-current" : ""));
   b.type = "button";
   b.appendChild(lbEl("b", "", galLabel(it)));
-  b.appendChild(lbEl("span", "", String(galCount(it))));
+  b.appendChild(lbEl("span", "", "(" + galCount(it) + ")"));
   b.onclick = (e) => {
     e.stopPropagation();
     if (own) {
@@ -883,6 +884,7 @@ function makeThumb(im, active, rest, onPick) {
 
 
 function openLightbox(projectId, startIndex) {
+  if (document.getElementById("lightbox").style.display === "none") setLbClean(false);
   lbGalleryId = projectId;
   lbGroup = GALLERY_GROUP_OF[projectId] || null;
   if (lbGroup && lbGroup.items.length < 2) lbGroup = null;
@@ -907,7 +909,22 @@ function openLightbox(projectId, startIndex) {
   renderLightbox();
 }
 
+// ── CLEAN VIEW ─────────────────────────────────────────────────────────────
+// Clicking a plain image hides every control (title, close, arrows, captions,
+// gallery switcher, thumbnails); clicking it again brings them back. The CSS
+// for it is the ".lb-clean" block at the end of style.css. Before/after
+// sliders, videos, turntables and splats keep their own click/drag behaviour.
+function setLbClean(on) {
+  document.getElementById("lightbox").classList.toggle("lb-clean", !!on);
+}
+document.addEventListener("click", (e) => {
+  if (e.target.id !== "lb-img" && e.target.id !== "lb-img-b") return;
+  const lb = document.getElementById("lightbox");
+  setLbClean(!lb.classList.contains("lb-clean"));
+});
+
 function closeLightbox() {
+  setLbClean(false);
   destroySplat();
   closeGalleryMenu();
   const toast = document.getElementById("lb-gal-toast");
