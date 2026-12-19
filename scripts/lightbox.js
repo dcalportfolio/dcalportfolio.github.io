@@ -8,6 +8,16 @@ const SPLAT_THUMB =
       'font-size="32" font-weight="700" fill="#C4793A">3D</text></svg>'
   );
 
+// Thumbnail for the "endcard" slide: four little squares, same inline-SVG trick.
+const ENDCARD_THUMB =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="112" viewBox="0 0 160 112">' +
+      '<rect width="160" height="112" fill="#1a1a1a"/>' +
+      '<g fill="none" stroke="#C4793A" stroke-width="3"><rect x="48" y="24" width="28" height="28"/><rect x="84" y="24" width="28" height="28"/>' +
+      '<rect x="48" y="60" width="28" height="28"/><rect x="84" y="60" width="28" height="28"/></g></svg>'
+  );
+
 // YouTube helpers: video id from a youtu.be / watch?v= / embed URL, and its thumbnail
 function ytId(url) {
   const m = String(url || "").match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/);
@@ -460,6 +470,8 @@ const PROJECTS = {
 
 let lbProject = null;
 let lbCategory = null;
+let lbGalleryId = null; // id of the gallery currently open (a key of PROJECTS)
+let lbGroup = null;     // the GALLERY_GROUPS entry it belongs to, or null
 let lbIndex = 0;
 let baToken = 0; // guards the before/after auto-wiggle hint against stale renders
 let lbFadeTimer = null;
@@ -467,10 +479,422 @@ let lbLoadToken = 0;   // guards against out-of-order image loads when navigatin
 let lbFrontIsA = true; // which of #lb-img / #lb-img-b is currently the visible layer
 // lang variable already declared above
 
-function openLightbox(projectId) {
+// ── GALLERY GROUPS ─────────────────────────────────────────────────────────
+// Projects that have several galleries. Each group lists the galleries that
+// belong together and the kind of switcher the lightbox shows for them (nav):
+//   "menu"    – a "Galleries" button under the title opens a panel with one
+//               cover card per gallery (best when there are many galleries)
+//   "tabs"    – a row of tabs under the title (best for 2–4 galleries)
+//   "flow"    – a segmented bar under the title, and the arrows / keyboard
+//               keep going into the next (or previous) gallery
+//   "strip"   – the bottom thumbnail strip lists every gallery of the project,
+//               one after another, each starting with its name
+//   "endcard" – a last slide after the final image offers the other galleries
+// To compare them quickly, add ?nav=tabs (or menu, flow, strip, endcard) to the
+// page address: that switcher is then used for every project.
+// To add a gallery to a project, add it to `items`; ids must exist in PROJECTS.
+const GALLERY_GROUPS = {
+  motorsport: {
+    nav: "menu",
+    items: [
+      { id: "motorsport_FE",       en: "Formula E",    es: "Formula E",    tag: "🏁" },
+      { id: "motorsport_GTR",      en: "Nismo GT500",  es: "Nismo GT500",  tag: "🇯🇵" },
+      { id: "motorsport_indycar",  en: "IndyCar",      es: "IndyCar",      tag: "🇺🇸" },
+      { id: "motorsport_SuperGT",  en: "Lexus GT500",  es: "Lexus GT500",  tag: "🇯🇵" },
+      { id: "motorsport_F2",       en: "Formula 2",    es: "Fórmula 2",    tag: "🏁" },
+      { id: "motorsport_SF",       en: "SuperFormula", es: "SuperFormula", tag: "🇯🇵" },
+      { id: "motorsport_STC",      en: "STC2000",      es: "STC2000",      tag: "🇦🇷" },
+      { id: "motorsport_NSC",      en: "NASCAR",       es: "NASCAR",       tag: "🇺🇸" },
+      { id: "motorsport_StockCar", en: "StockCar",     es: "StockCar",     tag: "🇧🇷" },
+    ],
+  },
+  port: {
+    nav: "flow",
+    items: [
+      { id: "simulation_Cargo",                en: "Cargo ships",       es: "Barcos de carga" },
+      { id: "simulation_HeavyMachineryHarbour", en: "Harbour machinery", es: "Maquinaria de puerto" },
+      { id: "simulation_harbour_Scenarios",    en: "Scenarios",         es: "Escenarios" },
+    ],
+  },
+  mining: {
+    nav: "tabs",
+    items: [
+      { id: "simulation_HeavyMachinery",     en: "Mining machinery", es: "Maquinaria minera" },
+      { id: "simulation_mining_Scenarios",   en: "Scenarios",        es: "Escenarios" },
+    ],
+  },
+  driving: {
+    nav: "strip",
+    items: [
+      { id: "simulation_Car",                 en: "Car models", es: "Modelos de coche" },
+      { id: "simulation_driving_Scenarios",   en: "Scenarios",  es: "Escenarios" },
+    ],
+  },
+  // "Range beyond archviz and simulation" (hidden for now in index.html)
+  other: {
+    nav: "endcard",
+    items: [
+      { id: "other_Gunnimals",     en: "Gunnimals",  es: "Gunnimals" },
+      { id: "other_Sculpt",        en: "Sculpt",     es: "Escultura" },
+      { id: "simulation_RoadBike", en: "Road bike",  es: "Bicicleta de carretera" },
+    ],
+  },
+};
+
+const NAV_VARIANTS = ["menu", "tabs", "flow", "strip", "endcard"];
+const NAV_FORCED = (() => {
+  try {
+    const v = new URLSearchParams(location.search).get("nav");
+    return NAV_VARIANTS.includes(v) ? v : null;
+  } catch (e) {
+    return null;
+  }
+})();
+
+// gallery id → its group (so any gallery can find its siblings)
+const GALLERY_GROUP_OF = {};
+Object.keys(GALLERY_GROUPS).forEach((key) => {
+  const g = GALLERY_GROUPS[key];
+  g.key = key;
+  g.items.forEach((it) => {
+    if (!PROJECTS[it.id]) console.warn("GALLERY_GROUPS: no PROJECTS entry for", it.id);
+    GALLERY_GROUP_OF[it.id] = g;
+  });
+});
+
+function groupNavType(g) {
+  return NAV_FORCED || g.nav;
+}
+function galLabel(it) {
+  return lang === "es" && it.es ? it.es : it.en;
+}
+function galCount(it) {
+  return PROJECTS[it.id].images.length;
+}
+// cover = first image of the gallery (or `cover: "images/…"` on the item)
+function galCover(it) {
+  const im = PROJECTS[it.id].images[0];
+  return it.cover || im.thumb || (im.beforeAfter ? im.after : im.src) || (im.video ? ytThumb(im.video) : "");
+}
+function lbText(key) {
+  return (T[lang] && T[lang][key]) || "";
+}
+function lbEl(tag, cls, text) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text != null) el.textContent = text;
+  return el;
+}
+function lbStage() {
+  return document.getElementById("lb-title").parentNode;
+}
+
+// The neighbouring gallery the arrows continue into ("flow" only), or null.
+function chainTarget(dir) {
+  if (!lbGroup || groupNavType(lbGroup) !== "flow") return null;
+  const gi = lbGroup.items.findIndex((it) => it.id === lbGalleryId);
+  return lbGroup.items[gi + dir] || null;
+}
+
+// ── GALLERY SWITCHER: DOM ─────────────────────────────────────────────────
+const ICON_GRID =
+  '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false" style="flex:none">' +
+  '<g fill="none" stroke="currentColor"><rect x=".5" y=".5" width="5" height="5"/><rect x="8.5" y=".5" width="5" height="5"/>' +
+  '<rect x=".5" y="8.5" width="5" height="5"/><rect x="8.5" y="8.5" width="5" height="5"/></g></svg>';
+
+let lbNavKey = null; // which group + variant + language the switcher DOM was built for
+
+function buildGalleryNav() {
+  let el = document.getElementById("lb-gal");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "lb-gal";
+    lbStage().appendChild(el);
+  }
+  const type = lbGroup ? groupNavType(lbGroup) : null;
+  const key = lbGroup ? lbGroup.key + ":" + type + ":" + lang : "";
+  if (key === lbNavKey) return; // same switcher as before: updateGalleryNav() refreshes it
+  lbNavKey = key;
+
+  closeGalleryMenu();
+  el.innerHTML = "";
+  el.className = "";
+  el.style.display = "none";
+  if (!lbGroup || !["menu", "tabs", "flow"].includes(type)) return; // strip / endcard live elsewhere
+  el.className = "lbg lbg-" + type;
+  el.style.display = "";
+
+  if (type === "tabs") {
+    el.setAttribute("role", "tablist");
+    lbGroup.items.forEach((it) => {
+      const b = lbEl("button", "lbg-tab");
+      b.type = "button";
+      b.dataset.id = it.id;
+      b.setAttribute("role", "tab");
+      b.appendChild(lbEl("span", "lbg-tab-name", galLabel(it)));
+      b.appendChild(lbEl("span", "lbg-tab-num", String(galCount(it))));
+      b.onclick = (e) => {
+        e.stopPropagation();
+        if (it.id !== lbGalleryId) openLightbox(it.id);
+      };
+      el.appendChild(b);
+    });
+  }
+
+  if (type === "flow") {
+    lbGroup.items.forEach((it) => {
+      const b = lbEl("button", "lbg-seg");
+      b.type = "button";
+      b.dataset.id = it.id;
+      b.appendChild(lbEl("span", "lbg-seg-name", galLabel(it)));
+      const bar = lbEl("span", "lbg-seg-bar");
+      bar.appendChild(lbEl("span", "lbg-seg-fill"));
+      b.appendChild(bar);
+      b.onclick = (e) => {
+        e.stopPropagation();
+        if (it.id !== lbGalleryId) openLightbox(it.id);
+      };
+      el.appendChild(b);
+    });
+  }
+
+  if (type === "menu") {
+    const b = lbEl("button", "lbg-menu-btn");
+    b.type = "button";
+    b.setAttribute("aria-haspopup", "dialog");
+    b.setAttribute("aria-expanded", "false");
+    b.innerHTML = ICON_GRID;
+    b.appendChild(lbEl("span", "lbg-menu-label", lbText("lbl-galleries")));
+    b.appendChild(lbEl("span", "lbg-menu-pos"));
+    b.onclick = (e) => {
+      e.stopPropagation();
+      toggleGalleryMenu();
+    };
+    el.appendChild(b);
+  }
+}
+
+// Refresh the "where am I" state of whichever switcher is active.
+function updateGalleryNav() {
+  if (!lbGroup) return;
+  const el = document.getElementById("lb-gal");
+  if (!el) return;
+  const type = groupNavType(lbGroup);
+  const gi = lbGroup.items.findIndex((it) => it.id === lbGalleryId);
+
+  if (type === "tabs") {
+    el.querySelectorAll(".lbg-tab").forEach((b) => {
+      const on = b.dataset.id === lbGalleryId;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      if (on) el.scrollLeft = b.offsetLeft - (el.clientWidth - b.offsetWidth) / 2; // only matters if the row scrolls
+    });
+  }
+
+  if (type === "flow") {
+    const n = lbProject.images.length;
+    el.querySelectorAll(".lbg-seg").forEach((b, i) => {
+      const pct = i < gi ? 100 : i === gi ? ((lbIndex + 1) / n) * 100 : 0;
+      b.style.setProperty("--p", pct + "%");
+      b.classList.toggle("is-active", i === gi);
+      b.setAttribute("aria-current", i === gi ? "true" : "false");
+    });
+  }
+
+  if (type === "menu") {
+    const pos = el.querySelector(".lbg-menu-pos");
+    if (pos) pos.textContent = gi + 1 + " / " + lbGroup.items.length;
+  }
+}
+
+// A cover card for one gallery (used by the "menu" panel and the "endcard" slide).
+function galleryCard(it) {
+  const b = lbEl("button", "lbg-card");
+  b.type = "button";
+  if (it.id === lbGalleryId) {
+    b.classList.add("is-current");
+    b.setAttribute("aria-current", "true");
+  }
+  const img = document.createElement("img");
+  img.src = galCover(it);
+  img.alt = "";
+  img.loading = "lazy";
+  img.draggable = false;
+  const cap = lbEl("span", "lbg-card-cap");
+  cap.appendChild(lbEl("span", "lbg-card-name", (it.tag ? it.tag + " " : "") + galLabel(it)));
+  cap.appendChild(lbEl("span", "lbg-card-num", String(galCount(it))));
+  b.appendChild(img);
+  b.appendChild(cap);
+  b.onclick = (e) => {
+    e.stopPropagation();
+    closeGalleryMenu();
+    if (it.id !== lbGalleryId) openLightbox(it.id);
+  };
+  return b;
+}
+
+// ── "menu" switcher: panel with one card per gallery ──────────────────────
+function galleryMenuOpen() {
+  const p = document.getElementById("lb-gal-panel");
+  return !!p && !p.hidden;
+}
+function closeGalleryMenu() {
+  const p = document.getElementById("lb-gal-panel");
+  if (p) p.hidden = true;
+  const b = document.querySelector("#lb-gal .lbg-menu-btn");
+  if (b) b.setAttribute("aria-expanded", "false");
+}
+function toggleGalleryMenu() {
+  if (galleryMenuOpen()) {
+    closeGalleryMenu();
+    return;
+  }
+  let p = document.getElementById("lb-gal-panel");
+  if (!p) {
+    p = lbEl("div", "lbg-panel");
+    p.id = "lb-gal-panel";
+    p.hidden = true;
+    p.onclick = (e) => {
+      e.stopPropagation();
+      if (e.target === p) closeGalleryMenu(); // click on the empty area closes it
+    };
+    lbStage().appendChild(p);
+  }
+  p.innerHTML = "";
+  const head = lbEl("div", "lbg-panel-head");
+  head.appendChild(lbEl("span", "", lbText("lbl-galleries")));
+  const grid = lbEl("div", "lbg-grid");
+  lbGroup.items.forEach((it) => grid.appendChild(galleryCard(it)));
+  p.appendChild(head);
+  p.appendChild(grid);
+  p.hidden = false;
+  const b = document.querySelector("#lb-gal .lbg-menu-btn");
+  if (b) b.setAttribute("aria-expanded", "true");
+  const cur = p.querySelector(".is-current");
+  if (cur) p.scrollTop = Math.max(0, cur.offsetTop - p.clientHeight / 3);
+}
+
+// ── "flow" switcher: small message when the arrows cross into another gallery
+let lbToastTimer = null;
+function showGalleryToast(key, it) {
+  let t = document.getElementById("lb-gal-toast");
+  if (!t) {
+    t = lbEl("div", "lbg-toast");
+    t.id = "lb-gal-toast";
+    t.setAttribute("role", "status");
+    lbStage().appendChild(t);
+  }
+  t.textContent = lbText(key) + " · " + galLabel(it);
+  void t.offsetWidth; // restart the transition if it was already visible
+  t.classList.add("show");
+  clearTimeout(lbToastTimer);
+  lbToastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+// ── "strip" switcher: gallery name that starts each group of thumbnails ───
+function makeStripLabel(it, own) {
+  const b = lbEl("button", "lbg-sep" + (own ? " is-current" : ""));
+  b.type = "button";
+  b.appendChild(lbEl("b", "", galLabel(it)));
+  b.appendChild(lbEl("span", "", String(galCount(it))));
+  b.onclick = (e) => {
+    e.stopPropagation();
+    if (own) {
+      lbIndex = 0;
+      renderLightbox();
+    } else {
+      openLightbox(it.id);
+    }
+  };
+  return b;
+}
+
+// ── "endcard" switcher: virtual last slide with the other galleries ───────
+function renderEndcard() {
+  const anchor = document.getElementById("lb-img");
+  let el = document.getElementById("lb-endcard");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "lb-endcard";
+    anchor.parentNode.insertBefore(el, anchor);
+  }
+  el.className = "lbg-end";
+  el.style.display = "";
+  el.innerHTML = "";
+  const inner = lbEl("div", "lbg-end-inner");
+  inner.appendChild(lbEl("p", "lbg-end-title", lbText("lbg-more")));
+  const grid = lbEl("div", "lbg-grid");
+  lbGroup.items.filter((it) => it.id !== lbGalleryId).forEach((it) => grid.appendChild(galleryCard(it)));
+  inner.appendChild(grid);
+  const again = lbEl("button", "lbg-again", lbText("lbg-replay"));
+  again.type = "button";
+  again.onclick = (e) => {
+    e.stopPropagation();
+    lbIndex = 0;
+    renderLightbox();
+  };
+  inner.appendChild(again);
+  el.appendChild(inner);
+}
+function hideEndcard() {
+  const el = document.getElementById("lb-endcard");
+  if (el) {
+    el.style.display = "none";
+    el.innerHTML = "";
+  }
+}
+
+// One thumbnail of the bottom strip (video, before/after, turntable and plain
+// images all use the same tile). `rest` = opacity when it is not the current one.
+function makeThumb(im, active, rest, onPick) {
+  const t = document.createElement(im.video ? "div" : "img");
+  const tStyle = `height:56px;width:80px;object-fit:cover;cursor:pointer;border:2px solid ${active ? "#C4793A" : "transparent"};opacity:${active ? "1" : rest};transition:all .2s;flex-shrink:0`;
+  if (im.video) {
+    // video: YouTube thumbnail + play badge (wrapped in a div so the badge can sit on top)
+    t.style.cssText = tStyle + ";position:relative;background:#1a1a1a;box-sizing:border-box;overflow:hidden";
+    t.title = im.cap || "";
+    const vt = document.createElement("img");
+    vt.src = im.thumb || ytThumb(im.video);
+    vt.alt = im.cap || "Video";
+    vt.style.cssText = "width:100%;height:100%;object-fit:cover;display:block";
+    vt.onerror = () => { vt.style.display = "none"; };
+    const play = document.createElement("span");
+    play.innerHTML = "&#9654;";
+    play.style.cssText = "position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:10px;line-height:24px;text-align:center;padding-left:2px;pointer-events:none";
+    t.appendChild(vt);
+    t.appendChild(play);
+  } else {
+    t.src = im.thumb || (im.beforeAfter ? im.after : im.src);
+    t.alt = im.cap || "";
+    t.style.cssText = tStyle;
+  }
+  t.onclick = (e) => {
+    e.stopPropagation();
+    onPick();
+  };
+  t.onmouseover = () => {
+    if (!active) t.style.opacity = "0.85";
+  };
+  t.onmouseout = () => {
+    if (!active) t.style.opacity = String(rest);
+  };
+  return t;
+}
+
+
+function openLightbox(projectId, startIndex) {
+  lbGalleryId = projectId;
+  lbGroup = GALLERY_GROUP_OF[projectId] || null;
+  if (lbGroup && lbGroup.items.length < 2) lbGroup = null;
   lbProject = PROJECTS[projectId];
+  if (lbGroup && groupNavType(lbGroup) === "endcard") {
+    // virtual last slide offering the other galleries (PROJECTS itself is not touched)
+    lbProject = Object.assign({}, lbProject, {
+      images: lbProject.images.concat([{ endcard: true, thumb: ENDCARD_THUMB, cap: "" }]),
+    });
+  }
   lbCategory = projectId.split('_')[0];
-  lbIndex = 0;
+  lbIndex = startIndex || 0;
   lbLoadToken++;
   lbFrontIsA = true;
   const lbImg = document.getElementById("lb-img");
@@ -479,11 +903,15 @@ function openLightbox(projectId) {
   if (lbImgB) lbImgB.style.opacity = 0;
   document.getElementById("lightbox").style.display = "flex";
   document.body.style.overflow = "hidden";
+  buildGalleryNav();
   renderLightbox();
 }
 
 function closeLightbox() {
   destroySplat();
+  closeGalleryMenu();
+  const toast = document.getElementById("lb-gal-toast");
+  if (toast) toast.classList.remove("show");
   const vEl = document.getElementById("lb-vimeo");
   if (vEl) vEl.innerHTML = ""; // stops the video
   document.getElementById("lightbox").style.display = "none";
@@ -727,7 +1155,17 @@ if (img.video) {
     destroySplat();
   }
 
-  if (img.splat || img.video || img.turntable) {
+  // ── END CARD (virtual last slide: the other galleries of the project) ──
+  if (img.endcard) {
+    lbImg.style.display = "none";
+    lbImgB.style.display = "none";
+    if (sliderEl) sliderEl.style.display = "none";
+    renderEndcard();
+  } else {
+    hideEndcard();
+  }
+
+  if (img.splat || img.video || img.turntable || img.endcard) {
     // handled above — skip the normal image / before-after branches.
     // (Video and turntable items used to fall through to the image branch,
     // which re-showed the image layers on top of them; on a hard reload the
@@ -980,8 +1418,10 @@ if (img.video) {
   }
 
   const title = lang === "es" ? p.titleEs : p.titleEn;
-  document.getElementById("lb-title").textContent =
-    title + "  " + (lbIndex + 1) + " / " + p.images.length;
+  const total = p.images.length - (p.images[p.images.length - 1].endcard ? 1 : 0);
+  document.getElementById("lb-title").textContent = img.endcard
+    ? title
+    : title + "  " + (lbIndex + 1) + " / " + total;
 
   // ── SUBTITLE + CAPTION OVERLAYS (inside the image, fade 3s after change) ──
   const subOverlay = document.getElementById("lb-subtitle-overlay");
@@ -993,6 +1433,9 @@ if (img.video) {
 
   const subtitle = lang === "es" && p.subtitleEs ? p.subtitleEs : p.subtitle;
   subText.textContent = subtitle || "";
+  const navType = lbGroup ? groupNavType(lbGroup) : null;
+  // tabs / flow / menu sit under the title: push the subtitle down below them
+  subOverlay.style.paddingTop = navType === "tabs" || navType === "flow" || navType === "menu" ? "6.4rem" : "3.2rem";
   subOverlay.style.display = subtitle ? "block" : "none";
 
   const capStr = lang === "es" && img.capEs ? img.capEs : img.cap;
@@ -1001,7 +1444,7 @@ if (img.video) {
 
   // Overlays are text only: never let them intercept clicks meant for the splat viewer
   [subOverlay, capOverlay].forEach((el) => {
-    el.style.pointerEvents = img.splat ? "none" : "";
+    el.style.pointerEvents = img.splat || img.endcard ? "none" : "";
   });
 
   // Show instantly (no transition), then force a reflow so the fade-out
@@ -1021,73 +1464,86 @@ if (img.video) {
   }, 3000);
 
   // Arrows visibility
-  document.getElementById("lb-prev").style.opacity = lbIndex > 0 ? "1" : "0.2";
+  // ("flow" galleries keep going into the neighbouring gallery, so the arrows stay lit)
+  document.getElementById("lb-prev").style.opacity = lbIndex > 0 || chainTarget(-1) ? "1" : "0.2";
   document.getElementById("lb-next").style.opacity =
-    lbIndex < p.images.length - 1 ? "1" : "0.2";
+    lbIndex < p.images.length - 1 || chainTarget(1) ? "1" : "0.2";
 
   // Thumbnails
   const thumbsEl = document.getElementById("lb-thumbs");
   thumbsEl.innerHTML = "";
-  p.images.forEach((im, i) => {
-    const t = document.createElement(im.video ? "div" : "img");
-    const tStyle = `height:56px;width:80px;object-fit:cover;cursor:pointer;border:2px solid ${i === lbIndex ? "#C4793A" : "transparent"};opacity:${i === lbIndex ? "1" : "0.55"};transition:all .2s;flex-shrink:0`;
-    if (im.video) {
-      // video: YouTube thumbnail + play badge (wrapped in a div so the badge can sit on top)
-      t.style.cssText = tStyle + ";position:relative;background:#1a1a1a;box-sizing:border-box;overflow:hidden";
-      t.title = im.cap || "";
-      const vt = document.createElement("img");
-      vt.src = im.thumb || ytThumb(im.video);
-      vt.alt = im.cap || "Video";
-      vt.style.cssText = "width:100%;height:100%;object-fit:cover;display:block";
-      vt.onerror = () => { vt.style.display = "none"; };
-      const play = document.createElement("span");
-      play.innerHTML = "&#9654;";
-      play.style.cssText = "position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:10px;line-height:24px;text-align:center;padding-left:2px;pointer-events:none";
-      t.appendChild(vt);
-      t.appendChild(play);
-    } else {
-      t.src = im.thumb || (im.beforeAfter ? im.after : im.src);
-      t.alt = im.cap;
-      t.style.cssText = tStyle;
-    }
-    t.onclick = (e) => {
-      e.stopPropagation();
-      lbIndex = i;
-      renderLightbox();
-    };
-    t.onmouseover = () => {
-      if (i !== lbIndex) t.style.opacity = "0.85";
-    };
-    t.onmouseout = () => {
-      if (i !== lbIndex) t.style.opacity = "0.55";
-    };
-    thumbsEl.appendChild(t);
-  });
+  let activeTh = null;
+  if (lbGroup && groupNavType(lbGroup) === "strip") {
+    // "strip" switcher: the strip lists every gallery of the project one after
+    // another, each starting with its name. A thumbnail from another gallery
+    // jumps straight to that gallery and image.
+    lbGroup.items.forEach((it) => {
+      const own = it.id === lbGalleryId;
+      thumbsEl.appendChild(makeStripLabel(it, own));
+      PROJECTS[it.id].images.forEach((im, i) => {
+        const active = own && i === lbIndex;
+        const t = makeThumb(im, active, own ? 0.55 : 0.3, () => {
+          if (own) {
+            lbIndex = i;
+            renderLightbox();
+          } else {
+            openLightbox(it.id, i);
+          }
+        });
+        if (active) activeTh = t;
+        thumbsEl.appendChild(t);
+      });
+    });
+  } else {
+    p.images.forEach((im, i) => {
+      const active = i === lbIndex;
+      const t = makeThumb(im, active, 0.55, () => {
+        lbIndex = i;
+        renderLightbox();
+      });
+      if (active) activeTh = t;
+      thumbsEl.appendChild(t);
+    });
+  }
 
   // Scroll active thumb into view
-  const activeTh = thumbsEl.children[lbIndex];
   if (activeTh)
     activeTh.scrollIntoView({
       block: "nearest",
       inline: "center",
       behavior: "smooth",
     });
+
+  updateGalleryNav();
 }
 
 function lbNav(dir) {
   if (!lbProject) return;
   const next = lbIndex + dir;
-  if (next < 0 || next >= lbProject.images.length) return;
-  lbIndex = next;
-  renderLightbox();
+  if (next >= 0 && next < lbProject.images.length) {
+    lbIndex = next;
+    renderLightbox();
+    return;
+  }
+  // end of this gallery: "flow" projects carry on into the neighbouring one
+  const to = chainTarget(dir);
+  if (to) {
+    openLightbox(to.id, dir < 0 ? PROJECTS[to.id].images.length - 1 : 0);
+    showGalleryToast(dir < 0 ? "lbg-prev" : "lbg-next", to);
+  }
 }
 
 // Keyboard navigation
 document.addEventListener("keydown", (e) => {
   if (document.getElementById("lightbox").style.display === "none") return;
+  if (e.key === "Escape") {
+    if (galleryMenuOpen()) closeGalleryMenu(); // first Esc closes the gallery panel
+    else closeLightbox();
+    return;
+  }
+  if (galleryMenuOpen()) return;
   if (e.key === "ArrowLeft") lbNav(-1);
   if (e.key === "ArrowRight") lbNav(1);
-  if (e.key === "Escape") closeLightbox();
 });
 
 const HERO_IMGS = [

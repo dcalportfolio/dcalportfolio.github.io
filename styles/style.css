@@ -1128,3 +1128,396 @@ footer {
   width: 18px;
   border-radius: 3px
 }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   LIGHTBOX · GALLERY SWITCHER
+   Five ways to jump between the galleries of one project (see GALLERY_GROUPS
+   in lightbox.js): tabs, flow (segmented bar), menu (panel with cover cards),
+   strip (labelled thumbnail strip) and endcard (last slide).
+   "Current" is always the warm accent, the same colour as the active thumbnail.
+   ───────────────────────────────────────────────────────────────────────── */
+.lbg,
+.lbg-panel,
+.lbg-end,
+.lbg-sep,
+.lbg-toast {
+  font-family: var(--fb);
+  color: #fff
+}
+
+/* :where() keeps this reset at zero specificity so every rule below wins over it */
+:where(.lbg, .lbg-panel, .lbg-end) button,
+.lbg-sep {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent
+}
+
+:where(.lbg, .lbg-panel, .lbg-end) button:focus-visible,
+.lbg-sep:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px
+}
+
+/* the three switchers that sit under the title share the same slot */
+.lbg {
+  position: absolute;
+  z-index: 6;
+  top: 3.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content; /* without it, left:50% leaves only half the screen to fit in */
+  max-width: calc(100% - 2rem)
+}
+
+/* tabs */
+.lbg-tabs {
+  display: flex;
+  gap: .4rem;
+  overflow-x: auto;
+  scrollbar-width: none
+}
+
+.lbg-tabs::-webkit-scrollbar {
+  display: none
+}
+
+.lbg-tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: .55rem;
+  padding: .45rem .9rem;
+  font-size: var(--fs-sm);
+  line-height: 1.2;
+  letter-spacing: .02em;
+  color: rgba(255, 255, 255, .82);
+  background: rgba(0, 0, 0, .45);
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 2px;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  transition: background .2s, border-color .2s, color .2s
+}
+
+.lbg-tab:hover {
+  background: rgba(255, 255, 255, .16);
+  color: #fff
+}
+
+.lbg-tab-num {
+  font-size: var(--fs-xs);
+  opacity: .6;
+  font-variant-numeric: tabular-nums
+}
+
+.lbg-tab.is-active {
+  background: var(--accent-warm);
+  border-color: var(--accent-warm);
+  color: #fff;
+  cursor: default
+}
+
+.lbg-tab.is-active .lbg-tab-num {
+  opacity: .85
+}
+
+/* flow: one segment per gallery, filled as you move through it */
+.lbg-flow {
+  display: flex;
+  gap: 8px;
+  width: min(560px, calc(100% - 2rem));
+  padding: .45rem .7rem .5rem;
+  background: rgba(0, 0, 0, .4);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border-radius: 2px
+}
+
+.lbg-seg {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  text-align: left;
+  font-size: var(--fs-xs);
+  line-height: 1.3;
+  letter-spacing: .03em;
+  color: rgba(255, 255, 255, .6)
+}
+
+.lbg-seg-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap
+}
+
+.lbg-seg-bar {
+  position: relative;
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .28)
+}
+
+.lbg-seg-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--p, 0%);
+  background: rgba(255, 255, 255, .8);
+  transition: width .35s ease
+}
+
+.lbg-seg:hover {
+  color: #fff
+}
+
+.lbg-seg.is-active {
+  color: #fff
+}
+
+.lbg-seg.is-active .lbg-seg-fill {
+  background: var(--accent-warm)
+}
+
+/* small message when the arrows cross into another gallery */
+.lbg-toast {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 42%;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: .55rem 1rem;
+  font-size: var(--fs-sm);
+  text-align: center;
+  background: rgba(0, 0, 0, .72);
+  border-left: 2px solid var(--accent-warm);
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  pointer-events: none;
+  transition: opacity .3s, transform .3s
+}
+
+.lbg-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0)
+}
+
+/* menu: button under the title + panel with cover cards */
+.lbg-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  height: 38px;
+  padding: 0 .9rem;
+  font-size: var(--fs-sm);
+  letter-spacing: .02em;
+  background: rgba(0, 0, 0, .45);
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 2px;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  transition: background .2s
+}
+
+.lbg-menu-btn:hover,
+.lbg-menu-btn[aria-expanded="true"] {
+  background: rgba(255, 255, 255, .2)
+}
+
+.lbg-menu-pos {
+  opacity: .6;
+  font-variant-numeric: tabular-nums
+}
+
+.lbg-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6.6rem 1.2rem 1.4rem;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, .88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px)
+}
+
+.lbg-panel[hidden] {
+  display: none
+}
+
+.lbg-panel-head {
+  width: min(1000px, 100%);
+  margin-bottom: .9rem;
+  font-family: var(--fd);
+  font-size: var(--fs-display-sm);
+  font-weight: 500
+}
+
+/* cover cards: shared by the menu panel and the end card */
+.lbg-grid {
+  width: min(1000px, 100%);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  gap: .9rem
+}
+
+.lbg-card {
+  display: block;
+  text-align: left;
+  background: #111;
+  outline: 1px solid rgba(255, 255, 255, .14);
+  outline-offset: -1px;
+  transition: outline-color .2s
+}
+
+.lbg-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  opacity: .78;
+  transition: opacity .25s
+}
+
+.lbg-card:hover img,
+.lbg-card.is-current img {
+  opacity: 1
+}
+
+.lbg-card:hover {
+  outline-color: rgba(255, 255, 255, .5)
+}
+
+.lbg-card.is-current {
+  outline: 2px solid var(--accent-warm);
+  outline-offset: -2px
+}
+
+.lbg-card-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .5rem .65rem .6rem;
+  font-size: var(--fs-sm);
+  line-height: 1.3
+}
+
+.lbg-card-num {
+  opacity: .55;
+  font-variant-numeric: tabular-nums
+}
+
+/* strip: gallery name that starts each group of thumbnails */
+.lbg-sep {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 150px;
+  height: 56px;
+  padding: 0 .8rem 0 .7rem;
+  text-align: left;
+  font-size: var(--fs-xs);
+  line-height: 1.3;
+  letter-spacing: .03em;
+  color: rgba(255, 255, 255, .6);
+  border-left: 2px solid rgba(255, 255, 255, .3);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .85)
+}
+
+.lbg-sep b {
+  display: block;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap
+}
+
+.lbg-sep:hover {
+  color: #fff
+}
+
+.lbg-sep.is-current {
+  color: #fff;
+  border-left-color: var(--accent-warm)
+}
+
+/* endcard: last slide of the gallery */
+.lbg-end {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  padding: 4.2rem 1.2rem calc(88px + 1.4rem);
+  overflow-y: auto
+}
+
+.lbg-end-inner {
+  width: min(860px, 100%);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  text-align: center
+}
+
+.lbg-end-title {
+  font-family: var(--fd);
+  font-size: var(--fs-display-sm);
+  font-weight: 500
+}
+
+.lbg-end .lbg-grid {
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 240px));
+  justify-content: center
+}
+
+.lbg-again {
+  padding: .45rem .9rem;
+  font-size: var(--fs-sm);
+  color: rgba(255, 255, 255, .8);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 2px;
+  transition: background .2s, color .2s
+}
+
+.lbg-again:hover {
+  background: rgba(255, 255, 255, .16);
+  color: #fff
+}
+
+@media (max-width: 600px) {
+  .lbg-panel {
+    padding-top: 6.2rem
+  }
+
+  .lbg-grid {
+    gap: .7rem
+  }
+
+  .lbg-sep {
+    max-width: 110px
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .lbg-seg-fill,
+  .lbg-toast,
+  .lbg-card img,
+  .lbg-tab,
+  .lbg-menu-btn {
+    transition: none
+  }
+}

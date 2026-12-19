@@ -88,7 +88,9 @@ const T = {
     'fl-name': 'Name', 'fi-name-ph': 'Your name', 'fl-project': 'Project', 'fi-project-ph': 'Tell me about your project...',
     'form-submit': 'Send message \u2192', 'footer-copy': '\u00a9 2026 Daniel Cal \u2014 3D Generalist',
     'lb-splat-load': 'Load interactive 3D view',
-    'lb-splat-note': 'Gaussian splat \u00b7 loads the viewer from superspl.at'
+    'lb-splat-note': 'Gaussian splat \u00b7 loads the viewer from superspl.at',
+    'lbg-next': 'Next gallery', 'lbg-prev': 'Previous gallery',
+    'lbg-more': 'More galleries in this project', 'lbg-replay': 'Watch this gallery again'
   },
   es: {
     'nav-portfolio': '<span class="nav-long">Portfolio</span><span class="nav-short">Trabajos</span>', 'nav-about': 'Sobre m\u00ed', 'nav-process': 'Proceso', 'nav-contact': 'Contacto',
@@ -179,7 +181,9 @@ const T = {
     'fl-name': 'Nombre', 'fi-name-ph': 'Tu nombre', 'fl-project': 'Proyecto', 'fi-project-ph': 'Cu\u00e9ntame en qu\u00e9 puedo ayudarte...',
     'form-submit': 'Enviar mensaje \u2192', 'footer-copy': '\u00a9 2026 Daniel Cal \u2014 Generalista 3D',
     'lb-splat-load': 'Cargar vista 3D interactiva',
-    'lb-splat-note': 'Gaussian splat \u00b7 carga el visor desde superspl.at'
+    'lb-splat-note': 'Gaussian splat \u00b7 carga el visor desde superspl.at',
+    'lbg-next': 'Siguiente galer\u00eda', 'lbg-prev': 'Galer\u00eda anterior',
+    'lbg-more': 'M\u00e1s galer\u00edas de este proyecto', 'lbg-replay': 'Ver esta galer\u00eda otra vez'
   }
 };
 let lang = 'en';
